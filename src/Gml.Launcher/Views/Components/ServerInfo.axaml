@@ -64,16 +64,16 @@
                                             FontSize="16"
                                             Text="{x:Static lang:Resources.Play}" />
 
-                        <controls:GmlButton Classes="TextIcon Secondary"
+                        <controls:GmlButton Classes="Icon Secondary"
                                             Command="{TemplateBinding SettingsCommand}"
                                             IconPath="/Assets/Images/settings.svg"
                                             IconSize="24"
                                             FontSize="16"
                                             Text="{x:Static lang:Resources.Settings}" />
 
-                        <controls:GmlButton Classes="TextIcon Secondary"
+                        <controls:GmlButton Classes="Icon Secondary"
                                             Command="{TemplateBinding GoModsCommand}"
-                                            IconPath="/Assets/Images/document.svg"
+                                            IconPath="/Assets/Images/mods.svg"
                                             IconSize="24"
                                             FontSize="16"
                                             IsVisible="{TemplateBinding IsModsButtonVisible}"

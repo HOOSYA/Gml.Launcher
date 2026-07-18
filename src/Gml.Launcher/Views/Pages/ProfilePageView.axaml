@@ -6,65 +6,120 @@
              xmlns:lang="clr-namespace:Gml.Launcher.Assets.Resources"
              xmlns:components="clr-namespace:Gml.Launcher.Views.Components"
              xmlns:converters="clr-namespace:Gml.Launcher.Core.Converters"
+             xmlns:news="clr-namespace:Gml.Dto.News;assembly=Gml.Dto"
              mc:Ignorable="d"
              d:DesignWidth="1000"
              d:DesignHeight="600"
              x:DataType="vm:ProfilePageViewModel"
              x:Class="Gml.Launcher.Views.Pages.ProfilePageView">
 
-    <Grid>
-        <!-- Background -->
-        <!-- <components:BackgroundComponent Grid.Column="0" /> -->
-        <Border Padding="20">
-            <Grid ColumnDefinitions="350, 30, 0.65*" RowDefinitions="Auto, 30, *">
+<Grid>
+    <!-- Фон -->
+    <components:BackgroundComponent Classes="Image" Source="/Assets/Images/background3.png" />
 
-                <!-- Navigation -->
-                <Grid Grid.ColumnSpan="3" Grid.Row="0">
-                    <components:GmlButton Classes="TextIcon Additional"
-                                          Padding="15, 0, 20 ,0"
-                                          IconPath="/Assets/Images/back.svg"
-                                          IconSize="22"
-                                          Text="{x:Static lang:Resources.Back}"
-                                          Command="{Binding GoBackCommand}" />
-                </Grid>
+    <Border Padding="25" CornerRadius="12">
+        <Grid ColumnDefinitions="300, 30, 0.65*" RowDefinitions="Auto, 30, *">
 
-
-                <components:ProfileUserControl Grid.Row="2"
-                                               Grid.Column="0"
-                                               UserName="{Binding User.Name}"
-                                               SkinUrl="{Binding TextureUrl, Converter={converters:NoiseStringAddConverter}}"
-                                               VerticalAlignment="Top">
-
-
-                    <components:ProfileInfoComponent />
-
-
-                    <StackPanel Orientation="Horizontal"
-                                Spacing="15"
-                                HorizontalAlignment="Center">
-                        <components:GmlButton Classes="Icon Additional"
-                                              Margin="0, 15, 0, 0"
-                                              Command="{Binding OpenLinkCommand}"
-                                              CommandParameter="https://recloud.tech"
-                                              IconPath="/Assets/Images/profile.svg"
-                                              Text="{x:Static lang:Resources.Cabinet}"
-                                              HorizontalAlignment="Center" />
-
-                        <components:GmlButton Classes="TextIcon Primary"
-                                              Margin="0, 15, 0, 0"
-                                              Padding="15, 10, 10, 10"
-
-                                              Command="{Binding OpenLinkCommand}"
-                                              CommandParameter="https://recloud.tech"
-                                              IconSize="20"
-                                              IconPath="/Assets/Images/home.svg"
-                                              Text="{x:Static lang:Resources.Cabinet}"
-                                              HorizontalAlignment="Center" />
-                    </StackPanel>
-                </components:ProfileUserControl>
-
+            <!-- Навигация -->
+            <Grid Grid.ColumnSpan="3" Grid.Row="0">
+                <components:GmlButton Classes="TextIcon Additional"
+                                      Padding="15, 0, 20, 0"
+                                      IconPath="/Assets/Images/back.svg"
+                                      IconSize="22"
+                                      Text="{x:Static lang:Resources.Back}"
+                                      Command="{Binding GoBackCommand}" />
             </Grid>
-        </Border>
-    </Grid>
+
+            <!-- Профиль пользователя -->
+            <components:ProfileUserControl Grid.Row="2"
+                                           Grid.Column="0"
+                                           Padding="20,12,20,12"
+                                           UserName="{Binding User.Name}"
+                                           SkinUrl="{Binding TextureUrl, Converter={converters:NoiseStringAddConverter}}"
+                                           VerticalAlignment="Top">
+
+                <components:ProfileInfoComponent />
+
+                <!-- Кнопки -->
+                <StackPanel Orientation="Horizontal"
+                            Spacing="20"
+                            HorizontalAlignment="Center"
+                            Margin="0,20,0,0">
+
+                    <components:GmlButton Classes="TextIcon Primary"
+                                          Padding="20,12,20,12"
+                                          Margin="20,-10,20,12"
+                                          Command="{Binding OpenLinkCommand}"
+                                          CommandParameter="https://magcent.ru/skin-api"
+                                          IconSize="22"
+                                          IconPath="/Assets/Images/profile.svg"
+                                          Text="{x:Static lang:Resources.Cabinet}"
+                                          HorizontalAlignment="Center" />
+                </StackPanel>
+            </components:ProfileUserControl>
+            <!-- Новый широкий пустой блок -->
+                <Border Grid.Row="2"
+                        Grid.Column="2"
+                        Background="#4D000000"
+                        BorderBrush="#fb7305"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="20,12,20,12"
+                        Opacity="1">
+                    <!-- News -->
+                    <Grid RowDefinitions="Auto, 0, *" VerticalAlignment="Stretch" Grid.Row="2" Grid.Column="2">
+                        <TextBlock Classes="HeadlineText" Text="{x:Static lang:Resources.News}"/>
+                        <ScrollViewer Grid.Row="2" CornerRadius="10" ClipToBounds="True">
+                            <ItemsControl ItemsSource="{Binding News}">
+                                <ItemsControl.DataTemplates>
+                                    <DataTemplate x:DataType="news:NewsReadDto">
+
+                                        <components:NewsComponent Title="{Binding Title}"
+                                                                  Description="{Binding Content}"
+                                                                  Date="{Binding Date}"
+                                                                  Margin="0, 0, 0, 10"/>
+                                    </DataTemplate>
+                                </ItemsControl.DataTemplates>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                    <!-- ~1~ Прокручиваемый блок @1@ -->
+                    <!-- <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"> -->
+                    <!--     <StackPanel Orientation="Vertical" -->
+                    <!--                 HorizontalAlignment="Stretch" -->
+                    <!--                 VerticalAlignment="Top" -->
+                    <!--                 Spacing="10"> -->
+                    <!-- -->
+                    <!--         ~1~ Заголовок блока @1@ -->
+                    <!--         <TextBlock Text="{Binding NewsTitle}" -->
+                    <!--                    Foreground="White" -->
+                    <!--                    FontSize="20" -->
+                    <!--                    FontWeight="Bold" -->
+                    <!--                    TextAlignment="Center" -->
+                    <!--                    Margin="0,0,0,10" /> -->
+                    <!-- -->
+                    <!--         ~1~ Изображение новости @1@ -->
+                    <!--         <Image Source="{Binding ImageUrl}" -->
+                    <!--                HorizontalAlignment="Center" -->
+                    <!--                VerticalAlignment="Top" -->
+                    <!--                MaxWidth="200" -->
+                    <!--                MaxHeight="600" -->
+                    <!--                Stretch="Uniform" -->
+                    <!--                Margin="0,0,0,10" /> -->
+                    <!-- -->
+                    <!--         ~1~ Текст новости @1@ -->
+                    <!--         <TextBlock Text="{Binding PageContent}" -->
+                    <!--                    Foreground="PowderBlue" -->
+                    <!--                    FontSize="18" -->
+                    <!--                    FontWeight="Normal" -->
+                    <!--                    TextWrapping="Wrap" -->
+                    <!--                    Margin="10,10,10,10" /> -->
+                    <!--     </StackPanel> -->
+                    <!-- </ScrollViewer> -->
+                </Border>
+        </Grid>
+    </Border>
+</Grid>
+
 
 </UserControl>

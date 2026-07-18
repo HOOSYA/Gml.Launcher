@@ -30,7 +30,7 @@ public class NewsComponent : TemplatedControl
 
     public string Description
     {
-        get => $"<span style='color: gray;'>{GetValue(DescriptionProperty)}</span>";
+        get =>GetValue(DescriptionProperty);
         set => SetValue(DescriptionProperty, value);
     }
 
@@ -44,7 +44,7 @@ public class NewsComponent : TemplatedControl
     {
         if (e.NameScope.Find<HtmlPanel>("HtmlPanel") is { } htmlPanel)
         {
-            htmlPanel.Text = $"<span style='color: gray;'>{Description}</span>";
+            htmlPanel.Text = $"<p style='color:lightgray;'>{Description}</p>";
         }
     }
 }

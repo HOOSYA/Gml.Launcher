@@ -45,7 +45,8 @@ public static class ResourceKeysDictionary
     public const string NewsOffline = "NewsOffline";
     public const string NewsEmptyTitle = "NewsEmptyTitle";
     public const string NewsEmptyContent = "NewsEmptyContent";
-    public const string Host = "http://localhost:5003";
-    public const string SecondaryHost = "https://gmlf.recloud.tech";
-    public const string FolderName = "GamerVIILacunerhV2";
+    public const string Host = "https://gml-api.magcent.ru";
+    public static string SecondaryHost = "https://gml-api.magcent.ru";
+    public const string FolderName = "magcent";
+
 }

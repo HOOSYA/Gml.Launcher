@@ -157,7 +157,7 @@
     <value>СМЕНИТЬ СКИН</value>
   </data>
   <data name="ProfileNotConfigured" xml:space="preserve">
-    <value>Профиль не настроен, запуск текущего клиента не доступен</value>
+    <value>Профиль не настроен, или не настроен сервис текстур, запуск текущего клиента не доступен</value>
   </data>
   <data name="SettingsRamTitle" xml:space="preserve">
     <value>Настройки ОЗУ</value>
@@ -327,5 +327,14 @@
   </data>
   <data name="TwoFactorDescription" xml:space="preserve">
     <value>Пожалуйста, введите код подтверждения из вашего приложения аутентификации</value>
+  </data>
+  <data name="Reinstall" xml:space="preserve">
+    <value>Переустановить</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="ProfileSuccessRemoved" xml:space="preserve">
+    <value>Профиль успешно удален</value>
   </data>
 </root>

@@ -34,7 +34,7 @@
             <components:ProfileUserControl Grid.Row="2"
                                            Grid.Column="0"
                                            Padding="20,12,20,12"
-                                           UserName="{Binding User.Name}"
+                                           UserName="{Binding LauncherUser.Name}"
                                            SkinUrl="{Binding TextureUrl, Converter={converters:NoiseStringAddConverter}}"
                                            VerticalAlignment="Top">
 
@@ -120,6 +120,5 @@
         </Grid>
     </Border>
 </Grid>
-
 
 </UserControl>

@@ -22,8 +22,8 @@ Before installing the GamerVII Launcher, ensure you have the following prerequis
 1. **Clone the Repository:**
    Open a terminal and clone the repository using Git with the `--recursive` option:
    ```bash
-   git clone --recursive https://github.com/GamerVII-NET/minecraft-launcher.git
-   cd minecraft-launcher
+   git clone --recursive https://github.com/HOOSYA/Gml.Launcher.git
+   cd Gml.Launcher
    ```
 
 2. **Build the Project:**

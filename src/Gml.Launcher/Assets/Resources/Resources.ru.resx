@@ -133,7 +133,7 @@
     <value>НАСТРОЙКИ</value>
   </data>
   <data name="ModsList" xml:space="preserve">
-    <value>Моды</value>
+    <value>Список модов</value>
   </data>
   <data name="Website" xml:space="preserve">
     <value>НАШ САЙТ</value>
@@ -154,7 +154,7 @@
     <value>НАЗАД</value>
   </data>
   <data name="Cabinet" xml:space="preserve">
-    <value>Личный кабинет</value>
+    <value>СМЕНИТЬ СКИН</value>
   </data>
   <data name="ProfileNotConfigured" xml:space="preserve">
     <value>Профиль не настроен, или не настроен сервис текстур, запуск текущего клиента не доступен</value>

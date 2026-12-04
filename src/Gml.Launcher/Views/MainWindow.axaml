@@ -11,9 +11,9 @@
         d:DesignWidth="800"
         d:DesignHeight="450"
         MinWidth="1000"
-        Width="1000"
+        Width="1050"
         Height="600"
-        MinHeight="600"
+        MinHeight="562"
         CanResize="True"
         Closed="WindowClosed"
         x:Class="Gml.Launcher.Views.MainWindow"
@@ -24,7 +24,7 @@
         TransparencyLevelHint="AcrylicBlur"
         TransparencyBackgroundFallback="Transparent"
         Icon="/Assets/Images/logo.ico"
-        Title="Gml.Launcher">
+        Title="MAGCENT.RU Launcher">
 
     <Grid>
         <Border CornerRadius="5" ClipToBounds="True">
@@ -41,7 +41,7 @@
 
                 <Grid>
                     <!-- Background -->
-                    <components:BackgroundComponent Classes="Image" Source="/Assets/Images/background.jpg" />
+                    <components:BackgroundComponent Classes="Image" Source="/Assets/Images/background1.png" />
 
                     <Rectangle Fill="{DynamicResource BackgroundOverlay}" />
 

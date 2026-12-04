@@ -3,7 +3,7 @@
         xmlns:lang="clr-namespace:Gml.Launcher.Assets.Resources"
         xmlns:controls="using:Gml.Launcher.Views.Components">
     <Design.PreviewWith>
-        <Border Background="{DynamicResource BackgroundColor}" Padding="100">
+        <Border Background="{DynamicResource BackgroundColor}">
             <controls:ServerInfo />
         </Border>
     </Design.PreviewWith>

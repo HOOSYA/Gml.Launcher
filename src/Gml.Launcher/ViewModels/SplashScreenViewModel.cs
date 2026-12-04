@@ -167,7 +167,7 @@ public class SplashScreenViewModel : WindowViewModelBase
 
     private async Task<bool> ValidateTokenWithApi(AuthLauncherUser launcherUser)
     {
-        var userData = await _manager.Auth(launcherUser.AccessToken)
+        var userData = await _manager.Auth(launcherUser.AccessToken, _systemService.GetHwid())
             .ConfigureAwait(false);
 
         if (userData.User.IsAuth)

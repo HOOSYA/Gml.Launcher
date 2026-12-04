@@ -61,7 +61,10 @@ public class SystemService : ISystemService
         return Task.WhenAll([
             Task.Run(() => _hardwareInfo.RefreshDriveList()),
             Task.Run(() => _hardwareInfo.RefreshMotherboardList()),
-            Task.Run(() => _hardwareInfo.RefreshCPUList())
+            // Only the processor id is needed. Load measurement goes through Windows performance counters,
+            // which take seconds on a healthy machine and minutes on a damaged one.
+            Task.Run(() => _hardwareInfo.RefreshCPUList(includePercentProcessorTime: false,
+                includePerformanceCounter: false))
         ]);
     }
 

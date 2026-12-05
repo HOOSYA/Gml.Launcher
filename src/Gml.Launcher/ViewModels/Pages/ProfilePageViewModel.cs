@@ -36,6 +36,7 @@ public class ProfilePageViewModel : PageViewModelBase
     [Reactive] public IReadOnlyList<SiteStat>? Stats { get; set; }
     [Reactive] public IReadOnlyList<SitePunishment>? Punishments { get; set; }
     [Reactive] public bool CanVote { get; set; }
+    [Reactive] public IReadOnlyList<SiteUpdate>? Updates { get; set; }
     public ICommand LogoutCommand { get; }
 
     internal ProfilePageViewModel(
@@ -107,6 +108,7 @@ public class ProfilePageViewModel : PageViewModelBase
         Stats = stats;
         Punishments = profile.Punishments;
         CanVote = profile.CanVote;
+        Updates = profile.Updates;
     }
 
     private async Task LoadNews()

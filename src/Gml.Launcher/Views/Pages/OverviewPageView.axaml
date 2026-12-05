@@ -8,7 +8,6 @@
              xmlns:converters="clr-namespace:Gml.Launcher.Core.Converters"
              xmlns:news="clr-namespace:Gml.Dto.News;assembly=Gml.Dto"
              xmlns:servers="clr-namespace:Gml.Dto.Servers;assembly=Gml.Dto"
-             xmlns:services="clr-namespace:Gml.Launcher.Core.Services"
              mc:Ignorable="d"
              d:DesignWidth="1000"
              Background="Transparent"
@@ -23,23 +22,6 @@
             <Setter Property="Padding" Value="0" />
             <Setter Property="CornerRadius" Value="12" />
             <Setter Property="VerticalAlignment" Value="Stretch" />
-        </Style>
-        <Style Selector="Button.Tile">
-            <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
-            <Setter Property="Foreground" Value="{DynamicResource HeadlineColor}" />
-            <Setter Property="Padding" Value="14, 0" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="BorderBrush" Value="{DynamicResource FrameBackgroundBorderColor}" />
-            <Setter Property="BorderThickness" Value="1" />
-        </Style>
-        <Style Selector="Button.Accent">
-            <Setter Property="Foreground" Value="{DynamicResource PrimaryColor}" />
-        </Style>
-        <Style Selector="Button.Danger">
-            <Setter Property="Foreground" Value="#f87171" />
         </Style>
     </UserControl.Styles>
 
@@ -105,39 +87,6 @@
                         </Button.Flyout>
                     </Button>
 
-                    <!-- Changes of the server -->
-                    <Button Classes="Card Tile" Content="Что нового" IsVisible="{Binding HasSiteUpdates}">
-                        <Button.Flyout>
-                            <Flyout Placement="BottomEdgeAlignedLeft">
-                                <ScrollViewer MaxHeight="360" Width="340">
-                                    <ItemsControl ItemsSource="{Binding SiteUpdates}">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate x:DataType="services:SiteUpdate">
-                                                <StackPanel Margin="0, 0, 12, 14" Spacing="3">
-                                                    <TextBlock Text="{Binding Title}" FontWeight="Bold" TextWrapping="Wrap" />
-                                                    <TextBlock Text="{Binding Date}" FontSize="11" Opacity=".6" />
-                                                    <TextBlock Text="{Binding Text}" FontSize="13" TextWrapping="Wrap" />
-                                                </StackPanel>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </ScrollViewer>
-                            </Flyout>
-                        </Button.Flyout>
-                    </Button>
-
-                    <Button Classes="Card Tile Accent"
-                            Content="Голосуйте&#x0a;за награду"
-                            IsVisible="{Binding CanVote}"
-                            Command="{Binding OpenLinkCommand}"
-                            CommandParameter="https://magcent.ru/vote" />
-
-                    <Button Classes="Card Tile Danger"
-                            Content="Наказание"
-                            IsVisible="{Binding PunishmentText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                            Command="{Binding GoProfileCommand}"
-                            ToolTip.Tip="{Binding PunishmentText}" />
-
                 </StackPanel>
 
                 <!-- The player, in the top right corner like on the site -->
@@ -149,7 +98,7 @@
                                                  Avatar="{Binding SiteAvatar}"
                                                  Command="{Binding GoProfileCommand}"
                                                  HorizontalAlignment="Right"
-                                                 VerticalAlignment="Stretch" />
+                                                 VerticalAlignment="Center" />
 
                 <components:ProgressBar Grid.Row="4"
                                         Grid.Column="0"

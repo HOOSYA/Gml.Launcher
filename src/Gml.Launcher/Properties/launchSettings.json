@@ -1,11 +1,5 @@
 {
   "profiles": {
-    "MAGCENT (демо-данные сайта)": {
-      "commandName": "Project",
-      "environmentVariables": {
-        "MAGCENT_DEMO": "1"
-      }
-    },
     "MAGCENT": {
       "commandName": "Project"
     }

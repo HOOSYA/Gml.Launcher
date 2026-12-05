@@ -247,10 +247,6 @@ public class OverviewPageViewModel : PageViewModelBase
 
     [Reactive] public string? SiteBalance { get; set; }
     [Reactive] public Bitmap? SiteAvatar { get; set; }
-    [Reactive] public bool CanVote { get; set; }
-    [Reactive] public string? PunishmentText { get; set; }
-    [Reactive] public IReadOnlyList<SiteUpdate>? SiteUpdates { get; set; }
-    [Reactive] public bool HasSiteUpdates { get; set; }
 
     [Reactive] public bool CanCancel { get; set; }
     public ICommand CancelCommand { get; set; }
@@ -274,12 +270,6 @@ public class OverviewPageViewModel : PageViewModelBase
                 return;
 
             SiteBalance = profile.Balance;
-            CanVote = profile.CanVote;
-            PunishmentText = profile.Punishments.Count == 0
-                ? null
-                : string.Join("\n", profile.Punishments.Select(c => $"{c.Title}. {c.Reason}"));
-            SiteUpdates = profile.Updates;
-            HasSiteUpdates = profile.Updates.Count > 0;
             SiteAvatar = await site.GetAvatar(profile.AvatarUrl) ?? SiteAvatar;
         }
         finally

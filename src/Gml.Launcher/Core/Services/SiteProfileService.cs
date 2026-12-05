@@ -66,23 +66,6 @@ public sealed class SiteProfileService
 
     private async Task<string?> Request(string accessToken)
     {
-#if DEBUG
-        // look of the pages without the module on the server: MAGCENT_DEMO=1
-        if (Environment.GetEnvironmentVariable("MAGCENT_DEMO") == "1")
-        {
-            return """
-                   {"money": 1234.5, "currency": "монет", "avatar": "https://magcent.ru/api/skin-api/avatars/face/0",
-                    "role": {"name": "Премиум (демо)", "color": "#fb7305"}, "registered": "2025-03-14T10:00:00+03:00",
-                    "playtime": 1984320, "can_vote": true,
-                    "punishments": [{"type": "mute", "reason": "Пример: флуд в чате", "until": "2030-01-01T12:00:00+03:00"}],
-                    "updates": [{"title": "Пример обновления 2", "date": "2026-02-18T12:00:00+03:00",
-                                 "text": "1. Переработано табло.\n2. Голод заменён на стамину."},
-                                {"title": "Пример обновления 1", "date": "2026-01-10T12:00:00+03:00",
-                                 "text": "Добавлены новые данжи."}]}
-                   """;
-        }
-#endif
-
         using var request = new HttpRequestMessage(HttpMethod.Get, $"{_host}/api/v1/magcent/profile");
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
 

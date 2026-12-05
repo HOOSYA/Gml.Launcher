@@ -20,11 +20,14 @@
         <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
         <Setter Property="Foreground" Value="White" />
         <Setter Property="CornerRadius" Value="12" />
-        <Setter Property="Padding" Value="16, 10" />
-        <Setter Property="Margin" Value="0, 0, 10, 10" />
+        <Setter Property="Height" Value="44" />
+        <Setter Property="Padding" Value="16, 0" />
         <Setter Property="BorderBrush" Value="{DynamicResource FrameBackgroundBorderColor}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Cursor" Value="Hand" />
     </Style>
     <Style Selector="Button.Link.Primary">
@@ -35,181 +38,163 @@
         <Setter Property="Background" Value="{DynamicResource PrimaryColorHover}" />
         <Setter Property="Foreground" Value="{DynamicResource OnPrimaryColor}" />
     </Style>
+    <Style Selector="Border.Panel">
+        <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource FrameBackgroundBorderColor}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="16" />
+    </Style>
 </UserControl.Styles>
 
 <Grid>
     <!-- Фон -->
     <components:BackgroundComponent Classes="Image" Source="/Assets/Images/bg-site.jpg" />
 
-    <Border Padding="25" CornerRadius="12">
-        <Grid ColumnDefinitions="300, 30, 0.65*" RowDefinitions="Auto, 30, *">
+    <!-- Both columns start and end on the same lines -->
+    <Grid Margin="25" ColumnDefinitions="280, 16, *" RowDefinitions="Auto, 16, *">
 
-            <!-- Навигация -->
-            <Grid Grid.ColumnSpan="3" Grid.Row="0">
-                <components:GmlButton Classes="TextIcon Additional"
-                                      Padding="15, 0, 20, 0"
-                                      IconPath="/Assets/Images/back.svg"
-                                      IconSize="22"
-                                      Text="{x:Static lang:Resources.Back}"
-                                      Command="{Binding GoBackCommand}" />
-            </Grid>
+        <!-- Навигация -->
+        <components:GmlButton Grid.Row="0"
+                              Grid.Column="0"
+                              HorizontalAlignment="Left"
+                              Classes="TextIcon Additional"
+                              Padding="15, 0, 20, 0"
+                              IconPath="/Assets/Images/back.svg"
+                              IconSize="22"
+                              Text="{x:Static lang:Resources.Back}"
+                              Command="{Binding GoBackCommand}" />
 
-            <!-- Профиль пользователя -->
-            <components:ProfileUserControl Grid.Row="2"
-                                           Grid.Column="0"
-                                           Padding="20,12,20,12"
-                                           UserName="{Binding LauncherUser.Name}"
-                                           SkinUrl="{Binding TextureUrl, Converter={converters:NoiseStringAddConverter}}"
-                                           VerticalAlignment="Top">
+        <Button Grid.Row="0"
+                Grid.Column="2"
+                Classes="Link"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Content="Выйти из аккаунта"
+                Command="{Binding LogoutCommand}" />
 
-                <!-- Кнопки -->
-                <StackPanel Orientation="Horizontal"
-                            Spacing="20"
-                            HorizontalAlignment="Center"
-                            Margin="0,20,0,0">
+        <!-- Профиль пользователя -->
+        <components:ProfileUserControl Grid.Row="2"
+                                       Grid.Column="0"
+                                       UserName="{Binding LauncherUser.Name}"
+                                       SkinUrl="{Binding TextureUrl, Converter={converters:NoiseStringAddConverter}}">
 
-                    <components:GmlButton Classes="TextIcon Primary"
-                                          Padding="20,12,20,12"
-                                          Margin="20,-10,20,12"
-                                          Command="{Binding OpenLinkCommand}"
-                                          CommandParameter="https://magcent.ru/skin-api"
-                                          IconSize="22"
-                                          IconPath="/Assets/Images/profile-dark.svg"
-                                          Text="{x:Static lang:Resources.Cabinet}"
-                                          HorizontalAlignment="Center" />
-                </StackPanel>
-            </components:ProfileUserControl>
-            <Grid Grid.Row="2" Grid.Column="2" RowDefinitions="Auto, Auto, Auto, *">
+            <components:GmlButton Classes="TextIcon Primary"
+                                  Padding="20, 12"
+                                  Command="{Binding OpenLinkCommand}"
+                                  CommandParameter="https://magcent.ru/skin-api"
+                                  IconSize="22"
+                                  IconPath="/Assets/Images/profile-dark.svg"
+                                  Text="{x:Static lang:Resources.Cabinet}"
+                                  HorizontalAlignment="Center" />
+        </components:ProfileUserControl>
 
-                <!-- Data of the player from the site -->
-                <ItemsControl Grid.Row="0" ItemsSource="{Binding Stats}">
+        <Grid Grid.Row="2" Grid.Column="2" RowDefinitions="Auto, Auto, Auto, *">
+
+            <!-- Data of the player from the site -->
+            <Border Grid.Row="0"
+                    Classes="Panel"
+                    Padding="8, 12"
+                    Margin="0, 0, 0, 12"
+                    IsVisible="{Binding Stats, Converter={x:Static ObjectConverters.IsNotNull}}">
+                <ItemsControl ItemsSource="{Binding Stats}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <WrapPanel />
+                            <UniformGrid Rows="1" />
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="models:SiteStat">
-                            <Border Background="{DynamicResource FrameBackgroundColor}"
-                                    BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
-                                    BorderThickness="1"
-                                    CornerRadius="13"
-                                    Padding="14, 8"
-                                    MinWidth="125"
-                                    Margin="0, 0, 10, 10">
-                                <StackPanel Spacing="2">
-                                    <TextBlock Text="{Binding Title}"
-                                               Foreground="{DynamicResource ContentColor}"
-                                               FontSize="12" />
-                                    <TextBlock Text="{Binding Value}"
-                                               Foreground="{Binding ValueBrush}"
-                                               FontSize="17"
-                                               FontWeight="Bold" />
-                                </StackPanel>
-                            </Border>
+                            <StackPanel Spacing="3" Margin="8, 0">
+                                <TextBlock Text="{Binding Title}"
+                                           HorizontalAlignment="Center"
+                                           Foreground="{DynamicResource MutedColor}"
+                                           FontSize="12" />
+                                <TextBlock Text="{Binding Value}"
+                                           HorizontalAlignment="Center"
+                                           TextTrimming="CharacterEllipsis"
+                                           Foreground="{Binding ValueBrush}"
+                                           FontSize="17"
+                                           FontWeight="Bold" />
+                            </StackPanel>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
+            </Border>
 
-                <!-- Active bans and mutes -->
-                <ItemsControl Grid.Row="1" ItemsSource="{Binding Punishments}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate x:DataType="services:SitePunishment">
-                            <Border Background="#4D7f1d1d"
-                                    BorderBrush="#f87171"
-                                    BorderThickness="1"
-                                    CornerRadius="12"
-                                    Padding="14, 8"
-                                    Margin="0, 0, 0, 10">
-                                <StackPanel>
-                                    <TextBlock Text="{Binding Title}" Foreground="#f87171" FontWeight="Bold" />
-                                    <TextBlock Text="{Binding Reason}" Foreground="White" TextWrapping="Wrap" />
-                                </StackPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
+            <!-- Active bans and mutes -->
+            <ItemsControl Grid.Row="1" ItemsSource="{Binding Punishments}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="services:SitePunishment">
+                        <Border Background="#4D7f1d1d"
+                                BorderBrush="#80f87171"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="14, 8"
+                                Margin="0, 0, 0, 12">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}" Foreground="#f87171" FontWeight="Bold" />
+                                <TextBlock Text="{Binding Reason}" Foreground="White" TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
 
-                <!-- Sections of the site -->
-                <WrapPanel Grid.Row="2">
-                    <Button Classes="Link Primary" Content="Пополнить"
-                            Command="{Binding OpenLinkCommand}" CommandParameter="https://magcent.ru/shop/offers" />
-                    <Button Classes="Link" Content="Магазин"
-                            Command="{Binding OpenLinkCommand}" CommandParameter="https://magcent.ru/shop" />
-                    <Button Classes="Link" Command="{Binding OpenLinkCommand}"
-                            CommandParameter="https://magcent.ru/vote">
-                        <StackPanel Orientation="Horizontal" Spacing="7">
-                            <Ellipse Width="8" Height="8" Fill="#22c55e" VerticalAlignment="Center"
-                                     IsVisible="{Binding CanVote}" />
-                            <TextBlock Text="Голосовать" />
-                        </StackPanel>
-                    </Button>
-                    <Button Classes="Link" Content="Поддержка"
-                            Command="{Binding OpenLinkCommand}" CommandParameter="https://magcent.ru/support" />
-                    <Button Classes="Link" Content="Выйти из аккаунта" Command="{Binding LogoutCommand}" />
-                </WrapPanel>
+            <!-- Sections of the site, equal widths -->
+            <Grid Grid.Row="2" ColumnDefinitions="*, 10, *, 10, *, 10, *" Margin="0, 0, 0, 12">
+                <Button Grid.Column="0" Classes="Link Primary" Content="Пополнить"
+                        Command="{Binding OpenLinkCommand}" CommandParameter="https://magcent.ru/shop/offers" />
+                <Button Grid.Column="2" Classes="Link" Content="Магазин"
+                        Command="{Binding OpenLinkCommand}" CommandParameter="https://magcent.ru/shop" />
+                <Button Grid.Column="4" Classes="Link" Command="{Binding OpenLinkCommand}"
+                        CommandParameter="https://magcent.ru/vote">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <Ellipse Width="8" Height="8" Fill="#22c55e" VerticalAlignment="Center"
+                                 IsVisible="{Binding CanVote}" />
+                        <TextBlock Text="Голосовать" />
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="6" Classes="Link" Content="Поддержка"
+                        Command="{Binding OpenLinkCommand}" CommandParameter="https://magcent.ru/support" />
+            </Grid>
 
-                <Border Grid.Row="3"
-                        Background="{DynamicResource FrameBackgroundColor}"
-                        BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
-                        BorderThickness="1"
-                        CornerRadius="20"
-                        Padding="20,12,20,12"
-                        Opacity="1">
-                    <!-- News -->
-                    <Grid RowDefinitions="Auto, 0, *" VerticalAlignment="Stretch" Grid.Row="2" Grid.Column="2">
-                        <TextBlock Classes="HeadlineText" Text="{x:Static lang:Resources.News}"/>
-                        <ScrollViewer Grid.Row="2" CornerRadius="10" ClipToBounds="True">
+            <!-- News of the launcher, then changes from the site -->
+            <Border Grid.Row="3" Classes="Panel" Padding="20, 12">
+                <Grid RowDefinitions="Auto, *">
+                    <TextBlock Classes="HeadlineText" Text="{x:Static lang:Resources.News}" />
+                    <ScrollViewer Grid.Row="1">
+                        <StackPanel>
                             <ItemsControl ItemsSource="{Binding News}">
                                 <ItemsControl.DataTemplates>
                                     <DataTemplate x:DataType="news:NewsReadDto">
-
                                         <components:NewsComponent Title="{Binding Title}"
                                                                   Description="{Binding Content}"
                                                                   Date="{Binding Date}"
-                                                                  Margin="0, 0, 0, 10"/>
+                                                                  Margin="0, 0, 0, 10" />
                                     </DataTemplate>
                                 </ItemsControl.DataTemplates>
                             </ItemsControl>
-                        </ScrollViewer>
-                    </Grid>
-                    <!-- ~1~ Прокручиваемый блок @1@ -->
-                    <!-- <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"> -->
-                    <!--     <StackPanel Orientation="Vertical" -->
-                    <!--                 HorizontalAlignment="Stretch" -->
-                    <!--                 VerticalAlignment="Top" -->
-                    <!--                 Spacing="10"> -->
-                    <!-- -->
-                    <!--         ~1~ Заголовок блока @1@ -->
-                    <!--         <TextBlock Text="{Binding NewsTitle}" -->
-                    <!--                    Foreground="White" -->
-                    <!--                    FontSize="20" -->
-                    <!--                    FontWeight="Bold" -->
-                    <!--                    TextAlignment="Center" -->
-                    <!--                    Margin="0,0,0,10" /> -->
-                    <!-- -->
-                    <!--         ~1~ Изображение новости @1@ -->
-                    <!--         <Image Source="{Binding ImageUrl}" -->
-                    <!--                HorizontalAlignment="Center" -->
-                    <!--                VerticalAlignment="Top" -->
-                    <!--                MaxWidth="200" -->
-                    <!--                MaxHeight="600" -->
-                    <!--                Stretch="Uniform" -->
-                    <!--                Margin="0,0,0,10" /> -->
-                    <!-- -->
-                    <!--         ~1~ Текст новости @1@ -->
-                    <!--         <TextBlock Text="{Binding PageContent}" -->
-                    <!--                    Foreground="PowderBlue" -->
-                    <!--                    FontSize="18" -->
-                    <!--                    FontWeight="Normal" -->
-                    <!--                    TextWrapping="Wrap" -->
-                    <!--                    Margin="10,10,10,10" /> -->
-                    <!--     </StackPanel> -->
-                    <!-- </ScrollViewer> -->
-                </Border>
-            </Grid>
+                            <ItemsControl ItemsSource="{Binding Updates}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="services:SiteUpdate">
+                                        <Border Padding="0, 10" BorderBrush="#20FFFFFF" BorderThickness="0, 0, 0, 1">
+                                            <StackPanel Spacing="4">
+                                                <TextBlock Text="{Binding Title}" Foreground="White" FontSize="16"
+                                                           FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding Text}" Foreground="{DynamicResource ContentColor}" FontSize="13"
+                                                           TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding Date}" Foreground="#56FFFFFF" FontSize="12" />
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
         </Grid>
-    </Border>
+    </Grid>
 </Grid>
 
 </UserControl>

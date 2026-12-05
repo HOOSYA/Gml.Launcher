@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -136,6 +136,18 @@
                         </Button.Flyout>
                     </Button>
 
+                    <!-- Download progress fills the room between the counter and the links -->
+                    <components:ProgressBar Grid.Column="1"
+                                            Margin="12, 0"
+                                            VerticalAlignment="Bottom"
+                                            IsVisible="{Binding IsProcessing}"
+                                            Headline="{Binding Headline}"
+                                            Description="{Binding Description}"
+                                            Percentage="{Binding LoadingPercentage}"
+                                            Speed="{Binding LoadingSpeed}"
+                                            CanCancel="{Binding CanCancel}"
+                                            CancelCommand="{Binding CancelCommand}" />
+
                     <!-- <components:GmlButton Grid.Column="0" -->
                     <!--                       IconPath="/Assets/Images/document.svg" -->
                     <!--                       Command="{Binding OpenLinkCommand}" -->
@@ -176,18 +188,6 @@
 
                 </Grid>
 
-                <!-- The footer: online counter on the left, links on the right, download progress between them -->
-                <components:ProgressBar Grid.Row="4"
-                                        Grid.Column="0"
-                                        Grid.ColumnSpan="3"
-                                        HorizontalAlignment="Center"
-                                        IsVisible="{Binding IsProcessing}"
-                                        Headline="{Binding Headline}"
-                                        Description="{Binding Description}"
-                                        Percentage="{Binding LoadingPercentage}"
-                                        Speed="{Binding LoadingSpeed}"
-                                        CanCancel="{Binding CanCancel}"
-                                        CancelCommand="{Binding CancelCommand}" />
 
             </Grid>
 

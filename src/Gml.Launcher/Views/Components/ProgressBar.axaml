@@ -1,85 +1,94 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
+<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:Gml.Launcher.Views.Components">
     <Design.PreviewWith>
-        <controls:ProgressBar />
+        <Border Width="520" Padding="10" Background="{DynamicResource BackgroundColor}">
+            <controls:ProgressBar Headline="Загрузка"
+                                  Description="Осталось: 5003 файлов · скачано 120 MB · около 3 мин"
+                                  Speed="12.4 MB/s"
+                                  Percentage="42"
+                                  CanCancel="True" />
+        </Border>
     </Design.PreviewWith>
 
-    <Style Selector="Ellipse.LoadingInfinity">
-        <Style.Animations>
-            <Animation Duration="0:0:0:1" IterationCount="INFINITE">
-                <KeyFrame Cue="0%">
-                    <Setter Property="RotateTransform.Angle" Value="0.0" />
-                </KeyFrame>
-                <KeyFrame Cue="100%">
-                    <Setter Property="RotateTransform.Angle" Value="-360.0" />
-                </KeyFrame>
-            </Animation>
-        </Style.Animations>
-    </Style>
-
+    <!-- State of a download: one panel as high as the footer, the progress line along its bottom edge -->
     <Style Selector="controls|ProgressBar">
-        <Setter Property="Background" Value="{StaticResource FrameBackgroundColor}" />
-        <Setter Property="BorderBrush" Value="{StaticResource FrameBackgroundBorderColor}" />
-        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Background" Value="{DynamicResource SecondaryColor}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource FrameBackgroundBorderColor}" />
+        <Setter Property="CornerRadius" Value="12" />
         <Setter Property="BorderThickness" Value="1" />
-        <!-- Set Defaults -->
+        <Setter Property="Height" Value="50" />
+
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        HorizontalAlignment="Center"
-                        Padding="5, 5, 25, 5"
-                        CornerRadius="{TemplateBinding CornerRadius}">
-                    <StackPanel Orientation="Horizontal"
-                                Spacing="5">
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True">
+                    <Grid RowDefinitions="*, 3">
 
-                        <!-- <Svg Path="/Assets/Images/download.svg" -->
-                        <!--      Width="36" /> -->
+                        <Grid ColumnDefinitions="Auto, *, Auto" Margin="14, 2, 7, 0">
 
-                        <Grid>
-                            <controls:LoadingControl
-                                Background="Transparent"
-                                Foreground="{DynamicResource PrimaryColor}"
-                                Margin="8"
-                                Size="28" />
+                            <!-- Percent; a spinner while there is nothing to count yet -->
+                            <Panel Width="46" Margin="0, 0, 10, 0" VerticalAlignment="Center">
+                                <controls:LoadingControl Background="Transparent"
+                                                         Foreground="{DynamicResource PrimaryColor}"
+                                                         Size="22"
+                                                         IsVisible="{Binding Percentage, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNull}}" />
+                                <TextBlock Text="{Binding Percentage, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0}%}"
+                                           IsVisible="{Binding Percentage, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                           HorizontalAlignment="Center"
+                                           Foreground="{DynamicResource HeadlineColor}"
+                                           FontSize="17"
+                                           FontWeight="ExtraBold" />
+                            </Panel>
 
-                            <TextBlock Text="{TemplateBinding Percentage}"
-                                       HorizontalAlignment="Center"
-                                       FontSize="10"
-                                       FontWeight="Bold"
-                                       VerticalAlignment="Center"
-                                       Foreground="{DynamicResource PrimaryColor}" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="{TemplateBinding Headline}"
+                                               Foreground="{DynamicResource HeadlineColor}"
+                                               FontSize="13"
+                                               FontWeight="Bold" />
+                                    <TextBlock Text="{TemplateBinding Speed}"
+                                               VerticalAlignment="Bottom"
+                                               Foreground="{DynamicResource ContentColor}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold" />
+                                </StackPanel>
+                                <TextBlock Text="{TemplateBinding Description}"
+                                           Foreground="{DynamicResource MutedColor}"
+                                           FontSize="11"
+                                           TextTrimming="CharacterEllipsis"
+                                           ToolTip.Tip="{Binding Description, RelativeSource={RelativeSource TemplatedParent}}" />
+                            </StackPanel>
+
+                            <Button Grid.Column="2"
+                                    Content="Отмена"
+                                    Command="{TemplateBinding CancelCommand}"
+                                    IsVisible="{TemplateBinding CanCancel}"
+                                    Margin="6, 0, 0, 0"
+                                    Padding="12, 6"
+                                    Background="{DynamicResource TintColor}"
+                                    Foreground="{DynamicResource HeadlineColor}"
+                                    CornerRadius="9"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    VerticalAlignment="Center"
+                                    Cursor="Hand" />
                         </Grid>
 
-                        <StackPanel VerticalAlignment="Center"
-                                    Spacing="3">
-                            <TextBlock Foreground="{DynamicResource HeadlineColor}"
-                                       FontSize="14"
-                                       FontWeight="SemiBold"
-                                       Text="{TemplateBinding Headline}" />
-                            <StackPanel Orientation="Horizontal" Spacing="8">
-                                <TextBlock Foreground="{DynamicResource ContentColor}"
-                                           MinWidth="145"
-                                           FontSize="12"
-                                           Text="{TemplateBinding Description}" />
-                                <TextBlock Foreground="{DynamicResource ContentColor}"
-                                           FontSize="12"
-                                           Text="{TemplateBinding Speed}" />
-                            </StackPanel>
-                        </StackPanel>
-
-                        <Button Content="Отмена"
-                                Command="{TemplateBinding CancelCommand}"
-                                IsVisible="{TemplateBinding CanCancel}"
-                                Margin="15, 0, 0, 0"
-                                Padding="14, 6"
-                                CornerRadius="13"
-                                VerticalAlignment="Center"
-                                Cursor="Hand" />
-
-                    </StackPanel>
+                        <ProgressBar Grid.Row="1"
+                                     MinWidth="0"
+                                     MinHeight="3"
+                                     Height="3"
+                                     CornerRadius="0"
+                                     Maximum="100"
+                                     Value="{Binding Percentage, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue=0}"
+                                     IsIndeterminate="{Binding Percentage, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNull}}"
+                                     Foreground="{DynamicResource PrimaryColor}"
+                                     Background="{DynamicResource TintColor}" />
+                    </Grid>
                 </Border>
             </ControlTemplate>
         </Setter>

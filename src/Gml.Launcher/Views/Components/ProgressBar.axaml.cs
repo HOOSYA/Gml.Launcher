@@ -1,4 +1,4 @@
-﻿using System.Windows.Input;
+using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls.Primitives;
 
@@ -6,14 +6,14 @@ namespace Gml.Launcher.Views.Components;
 
 public class ProgressBar : TemplatedControl
 {
-    public static readonly StyledProperty<string> PercentageProperty = AvaloniaProperty.Register<ProgressBar, string>(
-        nameof(Percentage), "50");
+    public static readonly StyledProperty<int?> PercentageProperty = AvaloniaProperty.Register<ProgressBar, int?>(
+        nameof(Percentage));
 
     public static readonly StyledProperty<string> DescriptionProperty = AvaloniaProperty.Register<ProgressBar, string>(
-        nameof(Description), "Загружено: 1596 / 6599");
+        nameof(Description), string.Empty);
 
     public static readonly StyledProperty<string> HeadlineProperty = AvaloniaProperty.Register<ProgressBar, string>(
-        nameof(Headline), "Обновление");
+        nameof(Headline), string.Empty);
 
     public static readonly StyledProperty<string> SpeedProperty = AvaloniaProperty.Register<ProgressBar, string>(
         nameof(Speed), string.Empty);
@@ -48,7 +48,7 @@ public class ProgressBar : TemplatedControl
         set => SetValue(DescriptionProperty, value);
     }
 
-    public string Percentage
+    public int? Percentage
     {
         get => GetValue(PercentageProperty);
         set => SetValue(PercentageProperty, value);

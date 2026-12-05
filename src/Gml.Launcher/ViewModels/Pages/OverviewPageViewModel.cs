@@ -323,9 +323,6 @@ public class OverviewPageViewModel : PageViewModelBase
             $"{MaxCount - LoadedCount} " +
             $"{LocalizationService.GetString(SystemConstants.Files)}";
 
-        if (_downloadedBytes > 0)
-            description += $" · скачано {FormatBytes(_downloadedBytes)}";
-
         // an estimate by the number of files, shown once there is something to count from
         var seconds = _downloadTime.Elapsed.TotalSeconds;
         if (seconds > 10 && count > MaxCount / 20 && count < MaxCount)
@@ -333,6 +330,9 @@ public class OverviewPageViewModel : PageViewModelBase
             var left = seconds / count * (MaxCount!.Value - count);
             description += left < 60 ? " · меньше минуты" : $" · около {Math.Ceiling(left / 60)} мин";
         }
+
+        if (_downloadedBytes > 0)
+            description += $" · скачано {FormatBytes(_downloadedBytes)}";
 
         Description = description;
     }

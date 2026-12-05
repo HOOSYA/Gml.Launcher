@@ -297,6 +297,138 @@ namespace Gml.Launcher.Assets.Resources {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Auth error.
         /// </summary>
+        public static string Accounts {
+            get {
+                return ResourceManager.GetString("Accounts", resourceCulture);
+            }
+        }
+
+        public static string AddAccount {
+            get {
+                return ResourceManager.GetString("AddAccount", resourceCulture);
+            }
+        }
+
+        public static string AddingAccount {
+            get {
+                return ResourceManager.GetString("AddingAccount", resourceCulture);
+            }
+        }
+
+        public static string OpenInNewWindow {
+            get {
+                return ResourceManager.GetString("OpenInNewWindow", resourceCulture);
+            }
+        }
+
+        public static string AccountCurrent {
+            get {
+                return ResourceManager.GetString("AccountCurrent", resourceCulture);
+            }
+        }
+
+        public static string AccountBusy {
+            get {
+                return ResourceManager.GetString("AccountBusy", resourceCulture);
+            }
+        }
+
+        public static string AccountReady {
+            get {
+                return ResourceManager.GetString("AccountReady", resourceCulture);
+            }
+        }
+
+        public static string AccountExpired {
+            get {
+                return ResourceManager.GetString("AccountExpired", resourceCulture);
+            }
+        }
+
+        public static string AccountBusyMessage {
+            get {
+                return ResourceManager.GetString("AccountBusyMessage", resourceCulture);
+            }
+        }
+
+        public static string AccountLimitMessage {
+            get {
+                return ResourceManager.GetString("AccountLimitMessage", resourceCulture);
+            }
+        }
+
+        public static string AccountFolderBusy {
+            get {
+                return ResourceManager.GetString("AccountFolderBusy", resourceCulture);
+            }
+        }
+
+        public static string AccountFolderOf {
+            get {
+                return ResourceManager.GetString("AccountFolderOf", resourceCulture);
+            }
+        }
+
+        public static string TooManyLaunchers {
+            get {
+                return ResourceManager.GetString("TooManyLaunchers", resourceCulture);
+            }
+        }
+
+        public static string TagOnline {
+            get {
+                return ResourceManager.GetString("TagOnline", resourceCulture);
+            }
+        }
+
+        public static string TagOffline {
+            get {
+                return ResourceManager.GetString("TagOffline", resourceCulture);
+            }
+        }
+
+        public static string LatestNews {
+            get {
+                return ResourceManager.GetString("LatestNews", resourceCulture);
+            }
+        }
+
+        public static string AllNews {
+            get {
+                return ResourceManager.GetString("AllNews", resourceCulture);
+            }
+        }
+
+        public static string OpenNewsLink {
+            get {
+                return ResourceManager.GetString("OpenNewsLink", resourceCulture);
+            }
+        }
+
+        public static string ReadMore {
+            get {
+                return ResourceManager.GetString("ReadMore", resourceCulture);
+            }
+        }
+
+        public static string Collapse {
+            get {
+                return ResourceManager.GetString("Collapse", resourceCulture);
+            }
+        }
+
+        public static string OpenOnSite {
+            get {
+                return ResourceManager.GetString("OpenOnSite", resourceCulture);
+            }
+        }
+
+        public static string NoNews {
+            get {
+                return ResourceManager.GetString("NoNews", resourceCulture);
+            }
+        }
+
         public static string AuthServiceUnavailable {
             get {
                 return ResourceManager.GetString("AuthServiceUnavailable", resourceCulture);

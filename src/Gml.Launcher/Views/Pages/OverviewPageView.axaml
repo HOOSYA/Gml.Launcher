@@ -17,6 +17,15 @@
 
 
     <UserControl.Styles>
+        <Style Selector="Button.News">
+            <Setter Property="Background" Value="{DynamicResource TintColor}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="14, 7" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
         <Style Selector="Button.Card">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Padding" Value="0" />
@@ -99,12 +108,68 @@
                                        ProfileName="{Binding ListViewModel.SelectedProfile.DisplayName, FallbackValue={x:Null}}"
                                        GameVersion="{Binding ListViewModel.SelectedProfile.GameVersion, FallbackValue={x:Null}}"
                                        LaunchVersion="{Binding ListViewModel.SelectedProfile.LaunchVersion, FallbackValue={x:Null}}"
-                                       ProfileDescription="{Binding ListViewModel.SelectedProfile.Description, FallbackValue={x:Null}}"
-                                       State="{Binding ListViewModel.SelectedProfile.State, FallbackValue={x:Null}}"
+                                       ProfileDescription="{Binding ProfileDescription}"
+                                       Tags="{Binding Tags}"
                                        CreateDate="{Binding ListViewModel.SelectedProfile.CreateDate, FallbackValue={x:Null}}"
-                                       Status="{x:Static lang:Resources.Available}"
                                        VerticalAlignment="Center"
                                        HorizontalAlignment="Left" />
+
+                <!-- The newest news. Kept low and to the right: the top middle of a background
+                     is where the logo of a server usually is -->
+                <Border Grid.Column="2"
+                        Grid.Row="2"
+                        Grid.RowSpan="2"
+                        Width="{Binding #LinkButtons.Bounds.Width}"
+                        MaxHeight="290"
+                        Margin="0, 0, 0, 14"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
+                        Background="{DynamicResource FrameBackgroundColor}"
+                        BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
+                        BorderThickness="1"
+                        CornerRadius="16"
+                        Padding="16, 13"
+                        IsVisible="{Binding LatestNews, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    <Grid RowDefinitions="Auto, Auto, *, Auto">
+
+                        <Grid ColumnDefinitions="*, Auto">
+                            <TextBlock Text="{x:Static lang:Resources.LatestNews}"
+                                       Foreground="{DynamicResource MutedColor}"
+                                       FontSize="11" FontWeight="ExtraBold" LetterSpacing="1" />
+                            <TextBlock Grid.Column="1" Text="{Binding LatestNews.Date, FallbackValue={x:Null}}"
+                                       Foreground="{DynamicResource MutedColor}" FontSize="11" />
+                        </Grid>
+
+                        <TextBlock Grid.Row="1" Margin="0, 5, 0, 7"
+                                   Text="{Binding LatestNews.Title, FallbackValue={x:Null}}"
+                                   Foreground="{DynamicResource HeadlineColor}"
+                                   FontSize="15" FontWeight="ExtraBold"
+                                   ToolTip.Tip="{Binding LatestNews.Title, FallbackValue={x:Null}}"
+                                   TextTrimming="CharacterEllipsis" />
+
+                        <!-- the cut lines fade out; the room under the text lets the last ones be read -->
+                        <ScrollViewer Grid.Row="2" AllowAutoHide="True">
+                            <ScrollViewer.OpacityMask>
+                                <LinearGradientBrush StartPoint="0%, 0%" EndPoint="0%, 100%">
+                                    <GradientStop Offset="0.82" Color="#FF000000" />
+                                    <GradientStop Offset="1" Color="#00000000" />
+                                </LinearGradientBrush>
+                            </ScrollViewer.OpacityMask>
+                            <components:FormattedText Margin="0, 0, 10, 28"
+                                                      Text="{Binding LatestNews.Text, FallbackValue={x:Null}}" />
+                        </ScrollViewer>
+
+                        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8" Margin="0, 9, 0, 0">
+                            <Button Classes="News" Content="{x:Static lang:Resources.AllNews}"
+                                    Command="{Binding GoProfileCommand}" />
+                            <Button Classes="News" Content="{x:Static lang:Resources.OpenOnSite}"
+                                    IsVisible="{Binding LatestNews.Link, Converter={x:Static ObjectConverters.IsNotNull}, FallbackValue=False}"
+                                    Command="{Binding OpenLinkCommand}"
+                                    CommandParameter="{Binding LatestNews.Link, FallbackValue={x:Null}}"
+                                    ToolTip.Tip="{Binding LatestNews.Link, FallbackValue={x:Null}}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
 
                 <!-- Footer -->
                 <Grid Grid.Row="4"
@@ -165,10 +230,18 @@
                     <!--                       Classes="TextIcon Additional" -->
                     <!--                       Text="{x:Static lang:Resources.ModsList}" /> -->
 
-                    <StackPanel Grid.Column="2"
+                    <StackPanel Name="LinkButtons"
+                                Grid.Column="2"
                                 Orientation="Horizontal"
                                 VerticalAlignment="Center"
                                 Spacing="10">
+
+                        <components:GmlButton IconPath="/Assets/Images/telegram.svg"
+                                              IconSize="24"
+                                              Command="{Binding OpenLinkCommand}"
+                                              CommandParameter="https://t.me/Magcentru"
+                                              Classes="Icon Additional Footer"
+                                              Text="{x:Static lang:Resources.Website}" />
 
                         <components:GmlButton IconPath="/Assets/Images/discord.svg"
                                               IconSize="24"
@@ -207,6 +280,7 @@
         <components:SidebarComponent Grid.Column="0"
                                      ListViewModel="{Binding ListViewModel}"
                                      LogoutCommand="{Binding LogoutCommand}"
+                                     Accounts="{Binding Accounts}"
                                      HomeCommand="{Binding HomeCommand}"
                                      IsBackendInactive="{Binding BackendIsActive}" />
 

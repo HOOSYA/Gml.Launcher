@@ -4,6 +4,8 @@ using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Markup.Xaml;
 using Avalonia.ReactiveUI;
+using Gml.Launcher.Core.Services;
+using Splat;
 using Gml.Launcher.ViewModels;
 using ReactiveUI;
 
@@ -15,6 +17,9 @@ public partial class MainWindow : ReactiveWindow<MainWindowViewModel>
     {
         this.WhenActivated(_ => { });
         AvaloniaXamlLoader.Load(this);
+
+        // with several windows the account of the last used one opens first next time
+        Activated += (_, _) => _ = Locator.Current.GetService<AccountService>()?.Remember();
 
 #if DEBUG
         this.AttachDevTools();

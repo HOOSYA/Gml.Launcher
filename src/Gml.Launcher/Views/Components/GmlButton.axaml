@@ -55,10 +55,15 @@
 
     <Style Selector="controls|GmlButton">
 
-        <Setter Property="Cursor" Value="Hand" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="Transparent" />
 
+    </Style>
+
+    <!-- Hover looks and the cursor belong to the inner button. A disabled button gets no pointer, but the control
+         around it does, until the next redraw takes it away: styles of the outer control would flicker -->
+    <Style Selector="controls|GmlButton /template/ Button">
+        <Setter Property="Cursor" Value="Hand" />
     </Style>
 
 
@@ -210,7 +215,7 @@
         <Setter Property="Background" Value="{StaticResource SecondaryColor}" />
     </Style>
 
-    <Style Selector="controls|GmlButton.Secondary:pointerover /template/ Button /template/ ContentPresenter">
+    <Style Selector="controls|GmlButton.Secondary /template/ Button:pointerover /template/ ContentPresenter">
         <Setter Property="Background" Value="{StaticResource SecondaryColorHover}" />
     </Style>
 
@@ -220,7 +225,7 @@
         <Setter Property="BorderThickness" Value="1" />
     </Style>
 
-    <Style Selector="controls|GmlButton.Additional:pointerover /template/ Button /template/ ContentPresenter">
+    <Style Selector="controls|GmlButton.Additional /template/ Button:pointerover /template/ ContentPresenter">
         <Setter Property="Background" Value="{StaticResource FormBackgroundHoverColor}" />
         <Setter Property="BorderBrush" Value="{StaticResource FormBorderHoverColor}" />
     </Style>
@@ -229,7 +234,7 @@
         <Setter Property="Background" Value="{StaticResource PrimaryColor}" />
     </Style>
 
-    <Style Selector="controls|GmlButton.Primary:pointerover /template/ Button /template/ ContentPresenter">
+    <Style Selector="controls|GmlButton.Primary /template/ Button:pointerover /template/ ContentPresenter">
         <Setter Property="Background" Value="{StaticResource PrimaryColorHover}" />
     </Style>
 
@@ -240,6 +245,12 @@
 
     <Style Selector="controls|GmlButton.Primary:disabled">
         <Setter Property="Opacity" Value="0.5" />
+    </Style>
+
+    <!-- while the game is being downloaded the button stays readable -->
+    <Style Selector="controls|GmlButton.Primary /template/ Button:disabled /template/ ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="Opacity" Value="0.45" />
     </Style>
 
 
@@ -256,7 +267,7 @@
         <Setter Property="Background" Value="Tomato" />
     </Style>
 
-    <Style Selector="controls|GmlButton.Danger:pointerover /template/ Button /template/ ContentPresenter">
+    <Style Selector="controls|GmlButton.Danger /template/ Button:pointerover /template/ ContentPresenter">
         <Setter Property="Background" Value="Tomato" />
         <Setter Property="Opacity" Value="0.85"></Setter>
     </Style>

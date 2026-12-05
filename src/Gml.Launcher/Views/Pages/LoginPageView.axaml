@@ -19,6 +19,18 @@
         <!-- <components:BackgroundComponent /> -->
         <components:BackgroundComponent Classes="Image" Source="/Assets/Images/bg-site.jpg" />
         <components:BackgroundComponent />
+
+        <components:GmlButton Classes="TextIcon Additional"
+                              Margin="25"
+                              Padding="15, 0, 20, 0"
+                              HorizontalAlignment="Left"
+                              VerticalAlignment="Top"
+                              IconPath="/Assets/Images/back.svg"
+                              IconSize="22"
+                              Text="{x:Static lang:Resources.Back}"
+                              IsVisible="{Binding IsAddingAccount}"
+                              Command="{Binding GoBackCommand}" />
+
         <components:StackFrameBorder VerticalAlignment="Center"
                                      HorizontalAlignment="Center"
                                      Width="380"
@@ -31,6 +43,13 @@
             </StackPanel>
 
             <Border Classes="Separator" />
+
+            <TextBlock Text="{x:Static lang:Resources.AddingAccount}"
+                       IsVisible="{Binding IsAddingAccount}"
+                       HorizontalAlignment="Center"
+                       Classes="HeadlineText"
+                       FontSize="18"
+                       Margin="0" />
 
             <StackPanel Classes="MarginBottom">
                 <TextBlock Text="{x:Static lang:Resources.Login}"

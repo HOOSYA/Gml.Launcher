@@ -106,7 +106,11 @@ public class SplashScreenViewModel : WindowViewModelBase
                 await InitializeSentryAsync();
             }
 
-            if (!_manager.SkipUpdate && !_backendChecker.IsOffline)
+            var accounts = Locator.Current.GetService<AccountService>()
+                           ?? throw new ServiceNotFoundException(typeof(AccountService));
+
+            // a running exe of another window cannot be replaced
+            if (!_manager.SkipUpdate && !_backendChecker.IsOffline && !await accounts.IsAnyOpenElsewhere())
             {
                 ChangeState(_localizationService.GetString(SystemConstants.CheckUpdates), true);
                 var versionInfo = await CheckActualVersion(osType, osArch);
@@ -129,13 +133,15 @@ public class SplashScreenViewModel : WindowViewModelBase
 
             if (!_backendChecker.IsOffline)
             {
-                var authUser = await _storageService.GetAsync<AuthLauncherUser>(StorageConstants.User);
+                // the account of this window: never the one another window plays
+                var account = await accounts.Claim();
 
-                IsAuth = authUser != null
-                         && authUser.ExpiredDate > DateTime.Now
-                         && authUser is { IsAuth: true }
-                         && await ValidateToken(authUser)
-                         && await ValidateTokenWithApi(authUser);
+                IsAuth = account is { IsSignedIn: true }
+                         && ValidateToken(account.User)
+                         && await ValidateTokenWithApi(account.User);
+
+                if (account is { IsSignedIn: true } && !IsAuth)
+                    await accounts.Expire(account.User.Uuid);
             }
         }
         catch (Exception exception)
@@ -146,7 +152,7 @@ public class SplashScreenViewModel : WindowViewModelBase
         await Task.Delay(500);
     }
 
-    private async Task<bool> ValidateToken(AuthLauncherUser launcherUser)
+    private static bool ValidateToken(AuthLauncherUser launcherUser)
     {
         var handler = new JwtSecurityTokenHandler();
 
@@ -157,23 +163,13 @@ public class SplashScreenViewModel : WindowViewModelBase
 
         var claims = jwtToken.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Name);
 
-        if (claims?.Value == launcherUser.Name)
-            return true;
-
-        await _storageService.SetAsync<ILauncherUser?>(StorageConstants.User, null).ConfigureAwait(false);
-
-        return false;
+        return claims?.Value == launcherUser.Name;
     }
 
     private async Task<bool> ValidateTokenWithApi(AuthLauncherUser launcherUser)
     {
         var userData = await _manager.Auth(launcherUser.AccessToken, _systemService.GetHwid())
             .ConfigureAwait(false);
-
-        if (userData.User.IsAuth)
-            return userData.User.IsAuth;
-
-        await _storageService.SetAsync<ILauncherUser?>(StorageConstants.User, null).ConfigureAwait(false);
 
         return userData.User.IsAuth;
     }

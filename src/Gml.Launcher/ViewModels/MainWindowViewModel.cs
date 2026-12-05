@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Media;
 using GamerVII.Notification.Avalonia;
+using Gml.Client.Interfaces;
 using Gml.Launcher.Assets;
 using Gml.Launcher.Core.Exceptions;
 using Gml.Launcher.Core.Services;
@@ -34,6 +35,9 @@ public class MainWindowViewModel : WindowViewModelBase, IScreen
         _backendChecker = backendChecker ?? Locator.Current.GetService<IBackendChecker>()
             ?? throw new ServiceNotFoundException(typeof(IBackendChecker));
 
+        // once for the window: pages of sign in come and go with every added account
+        OnClosed.Subscribe(_ => Locator.Current.GetService<IGmlClientManager>()?.Dispose());
+
         Router.Navigate.Execute(new LoginPageViewModel(this, OnClosed));
 
         RxApp.MainThreadScheduler.Schedule(TimeSpan.FromSeconds(2), CheckBackend);
@@ -47,6 +51,7 @@ public class MainWindowViewModel : WindowViewModelBase, IScreen
 
     public static async void RestartApp()
     {
+        LauncherSlot.Release();
         Process.Start(new ProcessStartInfo
         {
             FileName = $"{Environment.ProcessPath}",

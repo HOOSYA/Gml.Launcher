@@ -342,4 +342,70 @@ To exit offline mode, make sure that the server is available, and then restart t
 <data name="ProfileSuccessRemoved" xml:space="preserve">
     <value>Profile success removed</value>
   </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>Accounts</value>
+  </data>
+  <data name="AddAccount" xml:space="preserve">
+    <value>Add account</value>
+  </data>
+  <data name="AddingAccount" xml:space="preserve">
+    <value>New account</value>
+  </data>
+  <data name="OpenInNewWindow" xml:space="preserve">
+    <value>Launch</value>
+  </data>
+  <data name="AccountCurrent" xml:space="preserve">
+    <value>in this window</value>
+  </data>
+  <data name="AccountBusy" xml:space="preserve">
+    <value>in another window</value>
+  </data>
+  <data name="AccountReady" xml:space="preserve">
+    <value>ready</value>
+  </data>
+  <data name="AccountExpired" xml:space="preserve">
+    <value>password needed</value>
+  </data>
+  <data name="AccountBusyMessage" xml:space="preserve">
+    <value>This account is already open in another launcher window.</value>
+  </data>
+  <data name="AccountLimitMessage" xml:space="preserve">
+    <value>No more than 3 accounts can be saved. Sign out of one of them.</value>
+  </data>
+  <data name="AccountFolderBusy" xml:space="preserve">
+    <value>Another account already uses this folder.</value>
+  </data>
+  <data name="AccountFolderOf" xml:space="preserve">
+    <value>Folder of the account</value>
+  </data>
+  <data name="TooManyLaunchers" xml:space="preserve">
+    <value>3 launchers are already running. Close one of them.</value>
+  </data>
+  <data name="TagOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="TagOffline" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="LatestNews" xml:space="preserve">
+    <value>LATEST NEWS</value>
+  </data>
+  <data name="AllNews" xml:space="preserve">
+    <value>All news</value>
+  </data>
+  <data name="OpenNewsLink" xml:space="preserve">
+    <value>Open link</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Read more</value>
+  </data>
+  <data name="Collapse" xml:space="preserve">
+    <value>Collapse</value>
+  </data>
+  <data name="OpenOnSite" xml:space="preserve">
+    <value>Open on the site</value>
+  </data>
+  <data name="NoNews" xml:space="preserve">
+    <value>No news yet.</value>
+  </data>
 </root>

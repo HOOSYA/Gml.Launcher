@@ -13,7 +13,7 @@ namespace Gml.Launcher.Core.Services;
 
 public sealed record SitePunishment(string Title, string Reason);
 
-public sealed record SiteUpdate(string Title, string Date, string Text);
+public sealed record SiteUpdate(string Title, string Date, string Text, DateTimeOffset? At = null);
 
 public sealed record SiteProfile(
     string Balance,
@@ -36,7 +36,7 @@ public sealed class SiteProfileService
 
     private readonly HttpClient _client = new() { Timeout = TimeSpan.FromSeconds(15) };
     private readonly string _host;
-    private (string Url, Bitmap Image)? _avatar;
+    private readonly Dictionary<string, Bitmap> _avatars = new();
     private (string Token, SiteProfile Profile)? _last;
 
     public SiteProfileService(string host) => _host = host.TrimEnd('/');
@@ -100,7 +100,8 @@ public sealed class SiteProfileService
             Items(root, "updates").Select(item => new SiteUpdate(
                     String(item, "title"),
                     Date(item, "date")?.ToLocalTime().ToString("d MMMM yyyy", Russian) ?? string.Empty,
-                    String(item, "text")))
+                    String(item, "text"),
+                    Date(item, "date")))
                 .ToList());
     }
 
@@ -125,8 +126,8 @@ public sealed class SiteProfileService
 
     public async Task<Bitmap?> GetAvatar(string url)
     {
-        if (_avatar is { } cached && cached.Url == url)
-            return cached.Image;
+        if (_avatars.TryGetValue(url, out var cached))
+            return cached;
 
         try
         {
@@ -136,7 +137,11 @@ public sealed class SiteProfileService
 
             using var stream = new MemoryStream(await _client.GetByteArrayAsync(uri));
             var image = new Bitmap(stream);
-            _avatar = (url, image);
+            // addresses change with the skin: the old pictures are not collected without end
+            if (_avatars.Count >= AccountService.Limit * 2)
+                _avatars.Clear();
+
+            _avatars[url] = image;
 
             return image;
         }

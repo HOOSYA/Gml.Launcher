@@ -6,7 +6,7 @@
              xmlns:lang="clr-namespace:Gml.Launcher.Assets.Resources"
              xmlns:components="clr-namespace:Gml.Launcher.Views.Components"
              xmlns:converters="clr-namespace:Gml.Launcher.Core.Converters"
-             xmlns:news="clr-namespace:Gml.Dto.News;assembly=Gml.Dto"
+             xmlns:cards="clr-namespace:Gml.Launcher.ViewModels.Components"
              xmlns:models="clr-namespace:Gml.Launcher.Models"
              xmlns:services="clr-namespace:Gml.Launcher.Core.Services"
              mc:Ignorable="d"
@@ -16,6 +16,30 @@
              x:Class="Gml.Launcher.Views.Pages.ProfilePageView">
 
 <UserControl.Styles>
+    <Style Selector="Border.News">
+        <Setter Property="Background" Value="{DynamicResource TintColor}" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="16, 14" />
+        <Setter Property="Margin" Value="0, 0, 0, 10" />
+    </Style>
+    <Style Selector="Border.Body.Folded">
+        <Setter Property="MaxHeight" Value="96" />
+        <Setter Property="OpacityMask">
+            <LinearGradientBrush StartPoint="0%, 0%" EndPoint="0%, 100%">
+                <GradientStop Offset="0.45" Color="#FF000000" />
+                <GradientStop Offset="1" Color="#00000000" />
+            </LinearGradientBrush>
+        </Setter>
+    </Style>
+    <Style Selector="Button.Small">
+        <Setter Property="Background" Value="{DynamicResource TintColor}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="14, 7" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
     <Style Selector="Button.Link">
         <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
         <Setter Property="Foreground" Value="White" />
@@ -151,41 +175,62 @@
                 <Button Grid.Column="8" Classes="Link" Content="Выйти" Command="{Binding LogoutCommand}" />
             </Grid>
 
-            <!-- News of the launcher, then changes from the site -->
-            <Border Grid.Row="3" Classes="Panel" Padding="20, 12">
-                <Grid RowDefinitions="Auto, *">
-                    <TextBlock Classes="HeadlineText" Text="{x:Static lang:Resources.News}" />
-                    <ScrollViewer Grid.Row="1">
-                        <StackPanel>
-                            <ItemsControl ItemsSource="{Binding News}">
-                                <ItemsControl.DataTemplates>
-                                    <DataTemplate x:DataType="news:NewsReadDto">
-                                        <components:NewsComponent Title="{Binding Title}"
-                                                                  Description="{Binding Content}"
-                                                                  Date="{Binding Date}"
-                                                                  Margin="0, 0, 0, 10" />
-                                    </DataTemplate>
-                                </ItemsControl.DataTemplates>
-                            </ItemsControl>
-                            <ItemsControl ItemsSource="{Binding Updates}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate x:DataType="services:SiteUpdate">
-                                        <Border Padding="0, 10" BorderBrush="#20FFFFFF" BorderThickness="0, 0, 0, 1">
-                                            <StackPanel Spacing="4">
-                                                <TextBlock Text="{Binding Title}" Foreground="White" FontSize="16"
-                                                           FontWeight="SemiBold" TextWrapping="Wrap" />
-                                                <TextBlock Text="{Binding Text}" Foreground="{DynamicResource ContentColor}" FontSize="13"
-                                                           TextWrapping="Wrap" />
-                                                <TextBlock Text="{Binding Date}" Foreground="#56FFFFFF" FontSize="12" />
-                                            </StackPanel>
+        <!-- News of the site and changes of the project, newest first -->
+        <Border Grid.Row="3" Classes="Panel" Padding="16, 12">
+            <Grid RowDefinitions="Auto, *">
+                <TextBlock Classes="HeadlineText" Text="{x:Static lang:Resources.News}" Margin="2, 0, 0, 10" />
+                <TextBlock Grid.Row="1" Text="{x:Static lang:Resources.NoNews}"
+                           Foreground="{DynamicResource MutedColor}"
+                           IsVisible="{Binding HasNoNews}" />
+                <ScrollViewer Grid.Row="1">
+                    <ItemsControl ItemsSource="{Binding News}" Margin="0, 0, 10, 0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="cards:NewsCardViewModel">
+                                <Border Classes="News">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Entry.Date}"
+                                                   Foreground="{DynamicResource MutedColor}"
+                                                   FontSize="11" FontWeight="Bold" />
+                                        <TextBlock Text="{Binding Entry.Title}"
+                                                   Foreground="{DynamicResource HeadlineColor}"
+                                                   FontSize="16" FontWeight="ExtraBold"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0, 2, 0, 10" />
+
+                                        <!-- a long one is folded and fades out at the cut -->
+                                        <Border Classes="Body" Classes.Folded="{Binding !IsExpanded}"
+                                                ClipToBounds="True">
+                                            <components:FormattedText Text="{Binding Entry.Text}"
+                                                                      VerticalAlignment="Top" />
                                         </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </StackPanel>
-                    </ScrollViewer>
-                </Grid>
-            </Border>
+
+                                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0, 12, 0, 0">
+                                            <Button Classes="Small" Content="{x:Static lang:Resources.ReadMore}"
+                                                    IsVisible="{Binding !IsExpanded}"
+                                                    Command="{Binding ToggleCommand}" />
+                                            <Button Classes="Small" Content="{x:Static lang:Resources.Collapse}"
+                                                    Command="{Binding ToggleCommand}">
+                                                <Button.IsVisible>
+                                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                        <Binding Path="IsExpanded" />
+                                                        <Binding Path="IsLong" />
+                                                    </MultiBinding>
+                                                </Button.IsVisible>
+                                            </Button>
+                                            <Button Classes="Small" Content="{x:Static lang:Resources.OpenOnSite}"
+                                                    IsVisible="{Binding Entry.Link, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                    Command="{Binding $parent[UserControl].((vm:ProfilePageViewModel)DataContext).OpenLinkCommand}"
+                                                    CommandParameter="{Binding Entry.Link}"
+                                                    ToolTip.Tip="{Binding Entry.Link}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
         </Grid>
     </Grid>
 </Grid>

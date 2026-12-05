@@ -23,6 +23,15 @@ public class SidebarComponent : TemplatedControl
         AvaloniaProperty.Register<SidebarComponent, ICommand>(
             nameof(HomeCommand));
 
+    public static readonly StyledProperty<AccountsViewModel?> AccountsProperty =
+        AvaloniaProperty.Register<SidebarComponent, AccountsViewModel?>(nameof(Accounts));
+
+    public AccountsViewModel? Accounts
+    {
+        get => GetValue(AccountsProperty);
+        set => SetValue(AccountsProperty, value);
+    }
+
     public ICommand HomeCommand
     {
         get => GetValue(HomeCommandProperty);

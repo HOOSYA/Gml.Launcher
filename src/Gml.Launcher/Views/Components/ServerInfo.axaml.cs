@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Windows.Input;
 using Avalonia;
 using Avalonia.Controls.Primitives;
+using Gml.Launcher.Core.Content;
 using GmlCore.Interfaces.Enums;
 
 namespace Gml.Launcher.Views.Components;
@@ -55,6 +57,15 @@ public class ServerInfo : TemplatedControl
 
     public static readonly StyledProperty<ICommand> RemoveCommandProperty = AvaloniaProperty.Register<ServerInfo, ICommand>(
         nameof(RemoveCommand));
+
+    public static readonly StyledProperty<IReadOnlyList<ProfileTag>?> TagsProperty =
+        AvaloniaProperty.Register<ServerInfo, IReadOnlyList<ProfileTag>?>(nameof(Tags));
+
+    public IReadOnlyList<ProfileTag>? Tags
+    {
+        get => GetValue(TagsProperty);
+        set => SetValue(TagsProperty, value);
+    }
 
     public ICommand RemoveCommand
     {

@@ -2,13 +2,15 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:cc="clr-namespace:GamerVII.Notification.Avalonia.Controls;assembly=GamerVII.Notification.Avalonia">
 
-    <!-- Overrides the look of the library: small cards at the bottom right, above the link buttons,
-         instead of wide bars across the window. Include after the library theme. -->
+    <!-- Overrides the look of the library: small cards at the top right, just under the window
+         buttons of the system, instead of wide bars across the window. Include after the library theme. -->
 
     <Style Selector="cc|NotificationMessageContainer">
         <Setter Property="HorizontalAlignment" Value="Right" />
-        <Setter Property="VerticalAlignment" Value="Bottom" />
-        <Setter Property="Margin" Value="0, 0, 25, 85" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <!-- the window buttons are about 30 high, and each card brings 8 more above itself;
+             25 on the right is the padding of the pages, so the cards stand in one line with their blocks -->
+        <Setter Property="Margin" Value="0, 30, 25, 0" />
         <Setter Property="Width" Value="264" />
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>

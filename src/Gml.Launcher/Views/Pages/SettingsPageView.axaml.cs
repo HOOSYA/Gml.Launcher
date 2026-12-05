@@ -59,8 +59,7 @@ public partial class SettingsPageView : ReactiveUserControl<SettingsPageViewMode
                     throw new Exception("Invalid folder name");
                 }
 
-                ViewModel!.InstallationFolder = Path.GetFullPath(path);
-                ViewModel!.ChangeFolder();
+                await ViewModel!.ChangeFolder(Path.GetFullPath(path));
             }
         }
         catch (Exception exception)

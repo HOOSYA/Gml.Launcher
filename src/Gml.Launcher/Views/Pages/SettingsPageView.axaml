@@ -155,6 +155,11 @@
 
                         <Border Classes="Separator" Margin="0, 10" />
 
+                        <TextBlock Text="{Binding AccountFolderTitle}"
+                                   IsVisible="{Binding AccountFolderTitle, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                   Classes="FormText"
+                                   Margin="0" />
+
                         <Grid Margin="0, 10, 0, 0"
                               ColumnDefinitions="*, 15, Auto">
                             <TextBox Grid.Column="0"

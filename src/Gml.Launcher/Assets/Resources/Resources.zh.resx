@@ -348,4 +348,70 @@
   <data name="ProfileSuccessRemoved" xml:space="preserve">
     <value>配置文件成功删除</value>
   </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>账户</value>
+  </data>
+  <data name="AddAccount" xml:space="preserve">
+    <value>添加账户</value>
+  </data>
+  <data name="AddingAccount" xml:space="preserve">
+    <value>新账户</value>
+  </data>
+  <data name="OpenInNewWindow" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="AccountCurrent" xml:space="preserve">
+    <value>当前窗口</value>
+  </data>
+  <data name="AccountBusy" xml:space="preserve">
+    <value>在其他窗口中</value>
+  </data>
+  <data name="AccountReady" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="AccountExpired" xml:space="preserve">
+    <value>需要密码</value>
+  </data>
+  <data name="AccountBusyMessage" xml:space="preserve">
+    <value>该账户已在另一个启动器窗口中打开。</value>
+  </data>
+  <data name="AccountLimitMessage" xml:space="preserve">
+    <value>最多保存 3 个账户。请先退出其中一个。</value>
+  </data>
+  <data name="AccountFolderBusy" xml:space="preserve">
+    <value>该文件夹已被其他账户使用。</value>
+  </data>
+  <data name="AccountFolderOf" xml:space="preserve">
+    <value>账户文件夹</value>
+  </data>
+  <data name="TooManyLaunchers" xml:space="preserve">
+    <value>已运行 3 个启动器，请先关闭一个。</value>
+  </data>
+  <data name="TagOnline" xml:space="preserve">
+    <value>在线</value>
+  </data>
+  <data name="TagOffline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="LatestNews" xml:space="preserve">
+    <value>最新消息</value>
+  </data>
+  <data name="AllNews" xml:space="preserve">
+    <value>全部消息</value>
+  </data>
+  <data name="OpenNewsLink" xml:space="preserve">
+    <value>打开链接</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>阅读全文</value>
+  </data>
+  <data name="Collapse" xml:space="preserve">
+    <value>收起</value>
+  </data>
+  <data name="OpenOnSite" xml:space="preserve">
+    <value>在网站上打开</value>
+  </data>
+  <data name="NoNews" xml:space="preserve">
+    <value>暂无消息。</value>
+  </data>
 </root>

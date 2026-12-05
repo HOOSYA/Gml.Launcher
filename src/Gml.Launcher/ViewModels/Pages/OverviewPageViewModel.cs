@@ -10,6 +10,7 @@ using Gml.Client.Helpers;
 using Gml.Client.Models;
 using Gml.Launcher.Assets;
 using Gml.Launcher.Core;
+using Gml.Launcher.Core.Content;
 using Gml.Launcher.Core.Exceptions;
 using Gml.Launcher.Core.Services;
 using Gml.Launcher.Models;
@@ -36,10 +37,8 @@ using System.Windows.Input;
 using Gml.Client.Extensions;
 using Gml.Client.Interfaces;
 using Gml.Dto.Messages;
-using Gml.Dto.News;
 using Gml.Dto.Profile;
 using GameLoader = GmlCore.Interfaces.Enums.GameLoader;
-using IUser = GmlCore.Interfaces.User.IUser;
 
 namespace Gml.Launcher.ViewModels.Pages;
 
@@ -58,6 +57,9 @@ public class OverviewPageViewModel : PageViewModelBase
     private readonly IBackendChecker _backendChecker;
     private readonly ISettingsService _settingsService;
     private readonly IDisposable? _speedSubscription;
+    private readonly IDisposable _progressSubscription;
+    private readonly IDisposable _profilesSubscription;
+    private readonly AccountService _accounts;
 
     internal OverviewPageViewModel(IScreen screen,
         ILauncherUser user,
@@ -98,6 +100,27 @@ public class OverviewPageViewModel : PageViewModelBase
                            ?? Locator.Current.GetService<ISettingsService>()
                            ?? throw new ServiceNotFoundException(typeof(ISettingsService));
 
+        _accounts = Locator.Current.GetService<AccountService>()
+                    ?? throw new ServiceNotFoundException(typeof(AccountService));
+
+        Accounts = new AccountsViewModel(
+            _accounts,
+            Locator.Current.GetService<SiteProfileService>(),
+            key => LocalizationService.GetString(key),
+            SwitchAccount,
+            () => screen.Router.Navigate.Execute(new LoginPageViewModel(screen, onClosed, isAddingAccount: true)),
+            exception =>
+            {
+                ShowError(SystemConstants.Error, exception.Message);
+                SentrySdk.CaptureException(exception);
+            });
+
+        this.WhenAnyValue(x => x.IsProcessing)
+            .ObserveOn(RxApp.MainThreadScheduler)
+            .Subscribe(processing => Accounts.IsEnabled = !processing);
+
+        _ = Accounts.Refresh();
+
         GoProfileCommand = ReactiveCommand.CreateFromObservable(
             () => screen.Router.Navigate.Execute(new ProfilePageViewModel(screen, User, _gmlManager, LogoutCommand!))
         );
@@ -116,18 +139,19 @@ public class OverviewPageViewModel : PageViewModelBase
                 screen,
                 LocalizationService,
                 _settingsService,
-                _gmlManager))
+                _gmlManager,
+                User.Name))
         );
 
         HomeCommand = ReactiveCommand.Create(async () => await LoadProfiles());
 
-        _gmlManager.ProgressChanged.Subscribe(percentage =>
+        _progressSubscription = _gmlManager.ProgressChanged.Subscribe(percentage =>
         {
             if (LoadingPercentage != percentage)
                 LoadingPercentage = percentage;
         });
 
-        _gmlManager.ProfilesChanges.Subscribe(LoadProfilesAsync);
+        _profilesSubscription = _gmlManager.ProfilesChanges.Subscribe(LoadProfilesAsync);
 
         _closeEvent ??= onClosed.Subscribe(KillGameProcess);
         _profileNameChanged ??= ListViewModel.ProfileChanged.Subscribe(OnProfileChanged);
@@ -229,6 +253,7 @@ public class OverviewPageViewModel : PageViewModelBase
     public ICommand GoSettingsCommand { get; set; }
     public ICommand HomeCommand { get; set; }
     public ListViewModel ListViewModel { get; } = new();
+    public AccountsViewModel Accounts { get; }
     public ILauncherUser User { get; }
     public bool BackendIsActive { get; }
 
@@ -244,7 +269,11 @@ public class OverviewPageViewModel : PageViewModelBase
 
     [Reactive] public bool IsProcessing { get; set; }
 
-    [Reactive] public ObservableCollection<NewsReadDto> News { get; set; } = [];
+    [Reactive] public NewsEntry? LatestNews { get; private set; }
+    [Reactive] public IReadOnlyList<ProfileTag> Tags { get; private set; } = [];
+    [Reactive] public string? ProfileDescription { get; private set; }
+
+    private IReadOnlyList<SiteUpdate> _siteUpdates = [];
 
     [Reactive] public string? SiteBalance { get; set; }
     [Reactive] public Bitmap? SiteAvatar { get; set; }
@@ -270,7 +299,10 @@ public class OverviewPageViewModel : PageViewModelBase
             if (await site.GetProfile(User.AccessToken) is not { } profile)
                 return;
 
+            await _accounts.SetAvatar(User.Uuid, profile.AvatarUrl);
             SiteBalance = profile.Balance;
+            _siteUpdates = profile.Updates;
+            UpdateLatestNews();
             SiteAvatar = await site.GetAvatar(profile.AvatarUrl) ?? SiteAvatar;
         }
         finally
@@ -284,8 +316,41 @@ public class OverviewPageViewModel : PageViewModelBase
         await LoadProfiles();
     }
 
+    private async void UpdateLatestNews()
+    {
+        if (Locator.Current.GetService<NewsFeed>() is not { } feed || _backendChecker.IsOffline)
+            return;
+
+        LatestNews = (await feed.Get(_gmlManager, _siteUpdates)).FirstOrDefault();
+    }
+
+    // tags and the text under the name of the server, both from the description of the profile
+    private void ShowProfileInfo(ProfileReadDto? profile)
+    {
+        var servers = profile?.Servers;
+        var hasServers = servers is { Count: > 0 };
+        var loader = profile is null ? default : (GameLoader)profile.Loader;
+
+        var (description, tags) = ProfileTags.Read(
+            profile?.Description,
+            new TagValues(
+                profile?.GameVersion,
+                loader is GameLoader.Undefined or GameLoader.Vanilla ? null : loader.ToString(),
+                hasServers ? servers!.Where(s => s.IsOnline).Sum(s => s.Online ?? 0) : null,
+                hasServers ? servers!.Where(s => s.IsOnline).Sum(s => s.MaxOnline ?? 0) : null,
+                hasServers ? servers!.Any(s => s.IsOnline) : null),
+            new TagWords(
+                LocalizationService.GetString(SystemConstants.TagOnline),
+                LocalizationService.GetString(SystemConstants.TagOffline),
+                Assets.Resources.Resources.Available));
+
+        ProfileDescription = description;
+        Tags = tags;
+    }
+
     private void OnProfileChanged(ProfileReadDto? profile)
     {
+        ShowProfileInfo(profile);
         SaveSelectedServer(profile);
         UpdateModsButtonVisibility(profile);
     }
@@ -348,9 +413,85 @@ public class OverviewPageViewModel : PageViewModelBase
     {
         return Dispatcher.UIThread.InvokeAsync(async () =>
         {
-            await _storageService.SetAsync<IUser?>(StorageConstants.User, null);
-            _mainViewModel.Router.Navigate.Execute(new LoginPageViewModel(_mainViewModel, _onClosed));
+            await _accounts.Remove(User.Uuid);
+            Detach();
+            // signs in with the next saved account, or shows the empty form
+            _mainViewModel.Router.NavigateAndReset.Execute(new LoginPageViewModel(_mainViewModel, _onClosed));
         });
+    }
+
+    // the saved sign in is not accepted any more: the account stays in the list and asks for the password
+    private Task OnSignInExpired()
+    {
+        return Dispatcher.UIThread.InvokeAsync(async () =>
+        {
+            await _accounts.Expire(User.Uuid);
+            Detach();
+            _mainViewModel.Router.NavigateAndReset.Execute(
+                new LoginPageViewModel(_mainViewModel, _onClosed, login: User.Name));
+        });
+    }
+
+    private async Task SwitchAccount(string uuid)
+    {
+        if (uuid == User.Uuid || IsProcessing || await _accounts.Find(uuid) is not { } account)
+            return;
+
+        if (_accounts.TryLock(uuid) is not { } taken)
+        {
+            ShowError(SystemConstants.Information,
+                LocalizationService.GetString(SystemConstants.AccountBusyMessage));
+            await Accounts.Refresh();
+            return;
+        }
+
+        var activated = false;
+
+        try
+        {
+            var signedIn = account.IsSignedIn;
+
+            if (signedIn && !_backendChecker.IsOffline)
+                signedIn = (await _gmlManager.Auth(account.User.AccessToken, _systemService.GetHwid())).User.IsAuth;
+
+            if (!signedIn)
+            {
+                taken.Dispose();
+                await _accounts.Expire(uuid);
+                _mainViewModel.Router.Navigate.Execute(new LoginPageViewModel(_mainViewModel, _onClosed,
+                    isAddingAccount: true, login: account.User.Name));
+                return;
+            }
+
+            await _accounts.Activate(account, taken);
+            activated = true;
+            Detach();
+            _mainViewModel.Router.NavigateAndReset.Execute(
+                new OverviewPageViewModel(_mainViewModel, account.User, _onClosed));
+        }
+        catch (Exception exception)
+        {
+            if (!activated)
+                taken.Dispose();
+
+            ShowError(SystemConstants.Error, LocalizationService.GetString(SystemConstants.AuthServiceUnavailable));
+            SentrySdk.CaptureException(exception);
+        }
+    }
+
+    // a page which is left must not react to the downloads and profiles of the next account
+    private bool _detached;
+
+    internal void Detach()
+    {
+        _detached = true;
+        _progressSubscription.Dispose();
+        _profilesSubscription.Dispose();
+        _closeEvent?.Dispose();
+        _profileNameChanged.Dispose();
+        _maxCountLoaded?.Dispose();
+        _loadedLoaded?.Dispose();
+        _speedSubscription?.Dispose();
     }
 
     private async Task StartGame()
@@ -391,7 +532,7 @@ public class OverviewPageViewModel : PageViewModelBase
             }
             catch (UnauthorizedAccessException)
             {
-                await OnLogout(CancellationToken.None);
+                await OnSignInExpired();
             }
             catch (ProfileNotLoadedException exception)
             {
@@ -556,10 +697,14 @@ public class OverviewPageViewModel : PageViewModelBase
 
     private async void LoadData()
     {
+        // a lost connection is retried again and again: not by a page which is left
+        if (_detached)
+            return;
+
         try
         {
             await LoadProfiles();
-            await LoadNews();
+            UpdateLatestNews();
 
             if (!_backendChecker.IsOffline)
             {
@@ -583,54 +728,6 @@ public class OverviewPageViewModel : PageViewModelBase
         catch (Exception exception)
         {
             SentrySdk.CaptureException(exception);
-        }
-    }
-
-    private async Task LoadNews()
-    {
-        try
-        {
-            if (_backendChecker.IsOffline)
-            {
-                News =
-                [
-                    new NewsReadDto
-                    {
-                        Title = LocalizationService.GetString(SystemConstants.NewsOffline),
-                        Content =
-                            $"<div style='text-align: center; margin-top: 100 px; margin-bottom: 100 px;'>{LocalizationService.GetString(SystemConstants.NewsOffline)}</div>",
-                        Date = null,
-                        Type = NewsListenerType.Custom
-                    }
-                ];
-                return;
-            }
-
-            var news = await _gmlManager.GetNews();
-
-            if (news.Data?.Count == 0)
-            {
-                News =
-                [
-                    new NewsReadDto
-                    {
-                        Title = LocalizationService.GetString(SystemConstants.NewsEmptyTitle),
-                        Content =
-                            $"<div style='text-align: center; margin-top: 100 px; margin-bottom: 100 px;'>{LocalizationService.GetString(SystemConstants.NewsEmptyContent)}</div>",
-                        Date = null,
-                        Type = NewsListenerType.Custom
-                    }
-                ];
-            }
-            else
-            {
-                News = new ObservableCollection<NewsReadDto>(news.Data ?? []);
-            }
-            ;
-        }
-        catch (Exception e)
-        {
-            Console.WriteLine(e);
         }
     }
 

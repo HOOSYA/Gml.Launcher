@@ -1,0 +1,166 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Gml.Launcher.ViewModels.Components"
+             xmlns:lang="clr-namespace:Gml.Launcher.Assets.Resources"
+             x:DataType="vm:AccountsViewModel"
+             x:Class="Gml.Launcher.Views.Components.AccountsBar">
+
+    <UserControl.Styles>
+        <!-- The same size as the sign out button under it -->
+        <Style Selector="Button.Chip">
+            <Setter Property="Width" Value="60" />
+            <Setter Property="Height" Value="60" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="13" />
+            <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FrameBackgroundBorderColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.Chip:pointerover /template/ ContentPresenter">
+            <Setter Property="BorderBrush" Value="{DynamicResource FormBorderHoverColor}" />
+            <Setter Property="Background" Value="{DynamicResource SecondaryColor}" />
+        </Style>
+
+        <Style Selector="FlyoutPresenter.Accounts">
+            <Setter Property="Background" Value="#F7121418" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FrameBackgroundBorderColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="13" />
+            <Setter Property="Padding" Value="10" />
+            <Setter Property="MaxWidth" Value="460" />
+        </Style>
+
+        <Style Selector="Button.Row, Button.Wide, Button.Side">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.Row">
+            <Setter Property="Padding" Value="8, 7" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.Row:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource TintColor}" />
+        </Style>
+        <!-- the current and the busy ones are not clickable, but stay readable -->
+        <Style Selector="Button.Row:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="Button.Row.Current:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource TintColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FormBorderHoverColor}" />
+        </Style>
+        <Style Selector="Button.Wide, Button.Side">
+            <Setter Property="Background" Value="{DynamicResource TintColor}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.Wide">
+            <Setter Property="Height" Value="40" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="Button.Side">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="12, 0" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+    </UserControl.Styles>
+
+    <Panel IsEnabled="{Binding IsEnabled}">
+
+        <Button x:Name="OpenButton" Classes="Chip" ToolTip.Tip="{x:Static lang:Resources.Accounts}">
+            <Panel Width="60" Height="60">
+                <Svg Path="/Assets/Images/users.svg" Width="24" Height="24"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <!-- how many accounts are saved -->
+                <TextBlock Text="{Binding Counter}"
+                           Foreground="{DynamicResource MutedColor}" FontSize="10" FontWeight="Bold"
+                           HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0, 0, 0, 3" />
+            </Panel>
+            <Button.Flyout>
+                <Flyout Placement="RightEdgeAlignedBottom" FlyoutPresenterClasses="Accounts"
+                        Opening="OnFlyoutOpening">
+                    <StackPanel Spacing="6" Width="400">
+
+                        <Grid ColumnDefinitions="*, Auto" Margin="8, 2, 8, 4">
+                            <TextBlock Text="{x:Static lang:Resources.Accounts}"
+                                       Foreground="{DynamicResource HeadlineColor}"
+                                       FontSize="16" FontWeight="Bold" />
+                            <TextBlock Grid.Column="1" Text="{Binding Counter}"
+                                       Foreground="{DynamicResource MutedColor}"
+                                       VerticalAlignment="Center" />
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding All}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:AccountItem">
+                                    <Grid ColumnDefinitions="*, Auto" Margin="0, 2">
+                                        <Button Classes="Row"
+                                                Classes.Current="{Binding IsCurrent}"
+                                                IsEnabled="{Binding CanSwitch}"
+                                                Click="OnPicked"
+                                                Command="{Binding $parent[ItemsControl].((vm:AccountsViewModel)DataContext).SwitchCommand}"
+                                                CommandParameter="{Binding Uuid}">
+                                            <Grid ColumnDefinitions="Auto, 10, *">
+                                                <Border Width="40" Height="40" CornerRadius="10" ClipToBounds="True"
+                                                        Background="{DynamicResource TintColor}">
+                                                    <Panel>
+                                                        <TextBlock Text="{Binding Initial}"
+                                                                   IsVisible="{Binding Avatar, Converter={x:Static ObjectConverters.IsNull}}"
+                                                                   Foreground="{DynamicResource HeadlineColor}"
+                                                                   FontSize="17" FontWeight="ExtraBold"
+                                                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                        <Image Source="{Binding Avatar}" Stretch="UniformToFill"
+                                                               RenderOptions.BitmapInterpolationMode="None" />
+                                                    </Panel>
+                                                </Border>
+                                                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Text="{Binding Name}"
+                                                                   Foreground="{DynamicResource HeadlineColor}"
+                                                                   FontWeight="Bold" FontSize="14" />
+                                                        <TextBlock Text="{Binding Status}"
+                                                                   Foreground="{DynamicResource MutedColor}"
+                                                                   FontSize="12" VerticalAlignment="Center" />
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding Folder}"
+                                                               ToolTip.Tip="{Binding Folder}"
+                                                               Foreground="{DynamicResource MutedColor}"
+                                                               FontSize="11"
+                                                               TextTrimming="PrefixCharacterEllipsis" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </Button>
+                                        <Button Grid.Column="1" Classes="Side" Margin="8, 0, 0, 0"
+                                                IsVisible="{Binding CanSwitch}"
+                                                Content="{x:Static lang:Resources.OpenInNewWindow}"
+                                                Click="OnPicked"
+                                                Command="{Binding $parent[ItemsControl].((vm:AccountsViewModel)DataContext).OpenWindowCommand}"
+                                                CommandParameter="{Binding Uuid}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Button Classes="Wide" Margin="0, 4, 0, 0"
+                                Content="{x:Static lang:Resources.AddAccount}"
+                                IsVisible="{Binding CanAdd}"
+                                Click="OnPicked"
+                                Command="{Binding AddCommand}" />
+                    </StackPanel>
+                </Flyout>
+            </Button.Flyout>
+        </Button>
+
+    </Panel>
+
+</UserControl>

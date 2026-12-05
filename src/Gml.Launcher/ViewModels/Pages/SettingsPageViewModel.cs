@@ -5,6 +5,10 @@ using System.Linq;
 using System.Reactive;
 using System.Reactive.Concurrency;
 using System.Reactive.Linq;
+using System.Threading.Tasks;
+using GamerVII.Notification.Avalonia;
+using Gml.Launcher.Core;
+using Splat;
 using Gml.Client;
 using Gml.Client.Interfaces;
 using Gml.Launcher.Assets.Resources;
@@ -31,8 +35,13 @@ public class SettingsPageViewModel : PageViewModelBase
         IScreen screen,
         ILocalizationService? localizationService,
         ISettingsService settingsService,
-        IGmlClientManager gmlManager) : base(screen, localizationService)
+        IGmlClientManager gmlManager,
+        string? accountName = null) : base(screen, localizationService)
     {
+        AccountFolderTitle = accountName is null
+            ? null
+            : $"{LocalizationService.GetString(SystemConstants.AccountFolderOf)} {accountName}";
+
         MainViewModel = (MainWindowViewModel)screen;
         _settingsService = settingsService;
         _gmlManager = gmlManager;
@@ -160,12 +169,26 @@ public class SettingsPageViewModel : PageViewModelBase
         GoBackCommand.Execute(Unit.Default);
     }
 
-    internal void ChangeFolder()
-    {
-        if (InstallationFolder != null)
-            _gmlManager.ChangeInstallationFolder(InstallationFolder);
+    public string? AccountFolderTitle { get; }
 
-        _settingsService.UpdateInstallationDirectory(InstallationFolder);
+    internal async Task ChangeFolder(string folder)
+    {
+        if (Locator.Current.GetService<AccountService>() is not { } accounts)
+            return;
+
+        if (await accounts.SetFolder(folder))
+        {
+            InstallationFolder = folder;
+            return;
+        }
+
+        MainViewModel.Manager
+            .CreateMessage(true, "#D03E3E",
+                LocalizationService.GetString(SystemConstants.Error),
+                LocalizationService.GetString(SystemConstants.AccountFolderBusy))
+            .Dismiss()
+            .WithDelay(TimeSpan.FromSeconds(4))
+            .Queue();
     }
 
     private void UpdateSettings(SettingsInfo settings)

@@ -13,7 +13,8 @@ using Gml.Client;
 using System.Threading.Tasks;
 using Gml.Client.Interfaces;
 using Gml.Client.Models;
-using Gml.Dto.News;
+using Avalonia.Threading;
+using Gml.Launcher.ViewModels.Components;
 using Gml.Launcher.Assets;
 using Gml.Launcher.Core;
 using Gml.Launcher.Core.Services;
@@ -31,12 +32,14 @@ public class ProfilePageViewModel : PageViewModelBase
     [Reactive] public string TextureUrl { get; set; }
     [Reactive] public ILauncherUser LauncherUser { get; set; }
 
-    [Reactive] public ObservableCollection<NewsReadDto> News { get; set; } = [];
+    [Reactive] public IReadOnlyList<NewsCardViewModel> News { get; set; } = [];
+    [Reactive] public bool HasNoNews { get; set; }
+
+    private IReadOnlyList<SiteUpdate>? _updates;
 
     [Reactive] public IReadOnlyList<SiteStat>? Stats { get; set; }
     [Reactive] public IReadOnlyList<SitePunishment>? Punishments { get; set; }
     [Reactive] public bool CanVote { get; set; }
-    [Reactive] public IReadOnlyList<SiteUpdate>? Updates { get; set; }
     public ICommand LogoutCommand { get; }
 
     internal ProfilePageViewModel(
@@ -108,16 +111,26 @@ public class ProfilePageViewModel : PageViewModelBase
         Stats = stats;
         Punishments = profile.Punishments;
         CanVote = profile.CanVote;
-        Updates = profile.Updates;
+        // the changes of the site arrive with the profile: they join the feed
+        _updates = profile.Updates;
+        _ = LoadNews();
     }
 
     private async Task LoadNews()
     {
         try
         {
-            var news = await _manager.GetNews();
+            if (Locator.Current.GetService<NewsFeed>() is not { } feed)
+                return;
 
-            News = new ObservableCollection<NewsReadDto>(news.Data?.Take(3) ?? []);
+            var entries = await feed.Get(_manager, _updates);
+
+            Dispatcher.UIThread.Post(() =>
+            {
+                News = entries.Select((entry, i) => new NewsCardViewModel(entry, i == 0 && entry.Text.Length < 900))
+                    .ToList();
+                HasNoNews = entries.Count == 0;
+            });
         }
         catch (Exception e)
         {

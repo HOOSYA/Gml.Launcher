@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Threading;
@@ -30,6 +31,8 @@ public class LocalStorageService : IStorageService
             DatabaseFileName);
 
         _database = new SQLiteAsyncConnection(databasePath);
+        // several launcher windows share the file
+        _database.GetConnection().BusyTimeout = TimeSpan.FromSeconds(5);
 
         InitializeTables();
     }

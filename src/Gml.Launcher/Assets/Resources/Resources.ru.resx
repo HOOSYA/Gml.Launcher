@@ -340,4 +340,70 @@
   <data name="ProfileSuccessRemoved" xml:space="preserve">
     <value>Профиль успешно удален</value>
   </data>
+  <data name="Accounts" xml:space="preserve">
+    <value>Аккаунты</value>
+  </data>
+  <data name="AddAccount" xml:space="preserve">
+    <value>Добавить аккаунт</value>
+  </data>
+  <data name="AddingAccount" xml:space="preserve">
+    <value>Новый аккаунт</value>
+  </data>
+  <data name="OpenInNewWindow" xml:space="preserve">
+    <value>Запустить</value>
+  </data>
+  <data name="AccountCurrent" xml:space="preserve">
+    <value>в этом окне</value>
+  </data>
+  <data name="AccountBusy" xml:space="preserve">
+    <value>в другом окне</value>
+  </data>
+  <data name="AccountReady" xml:space="preserve">
+    <value>готов</value>
+  </data>
+  <data name="AccountExpired" xml:space="preserve">
+    <value>нужен пароль</value>
+  </data>
+  <data name="AccountBusyMessage" xml:space="preserve">
+    <value>Этот аккаунт уже открыт в другом окне лаунчера.</value>
+  </data>
+  <data name="AccountLimitMessage" xml:space="preserve">
+    <value>Можно сохранить не больше 3 аккаунтов. Выйдите из одного из них.</value>
+  </data>
+  <data name="AccountFolderBusy" xml:space="preserve">
+    <value>Эта папка уже занята другим аккаунтом.</value>
+  </data>
+  <data name="AccountFolderOf" xml:space="preserve">
+    <value>Папка аккаунта</value>
+  </data>
+  <data name="TooManyLaunchers" xml:space="preserve">
+    <value>Уже запущено 3 лаунчера. Закройте один из них.</value>
+  </data>
+  <data name="TagOnline" xml:space="preserve">
+    <value>Онлайн</value>
+  </data>
+  <data name="TagOffline" xml:space="preserve">
+    <value>Выключен</value>
+  </data>
+  <data name="LatestNews" xml:space="preserve">
+    <value>ПОСЛЕДНЯЯ НОВОСТЬ</value>
+  </data>
+  <data name="AllNews" xml:space="preserve">
+    <value>Все новости</value>
+  </data>
+  <data name="OpenNewsLink" xml:space="preserve">
+    <value>Открыть ссылку</value>
+  </data>
+  <data name="ReadMore" xml:space="preserve">
+    <value>Читать полностью</value>
+  </data>
+  <data name="Collapse" xml:space="preserve">
+    <value>Свернуть</value>
+  </data>
+  <data name="OpenOnSite" xml:space="preserve">
+    <value>Открыть на сайте</value>
+  </data>
+  <data name="NoNews" xml:space="preserve">
+    <value>Новостей пока нет.</value>
+  </data>
 </root>

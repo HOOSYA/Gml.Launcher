@@ -89,7 +89,7 @@
 
                 </StackPanel>
 
-                <!-- The player, in the top right corner like on the site -->
+                <!-- The player, at the top right. The right margin leaves the window buttons free -->
                 <components:ProfileCardComponent Grid.Row="0"
                                                  Grid.Column="0"
                                                  Grid.ColumnSpan="3"
@@ -98,7 +98,8 @@
                                                  Avatar="{Binding SiteAvatar}"
                                                  Command="{Binding GoProfileCommand}"
                                                  HorizontalAlignment="Right"
-                                                 VerticalAlignment="Center" />
+                                                 VerticalAlignment="Center"
+                                                 Margin="0, 0, 125, 0" />
 
                 <components:ProgressBar Grid.Row="4"
                                         Grid.Column="0"

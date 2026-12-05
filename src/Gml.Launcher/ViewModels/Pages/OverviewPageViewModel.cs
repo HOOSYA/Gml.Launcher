@@ -98,7 +98,7 @@ public class OverviewPageViewModel : PageViewModelBase
                            ?? throw new ServiceNotFoundException(typeof(ISettingsService));
 
         GoProfileCommand = ReactiveCommand.CreateFromObservable(
-            () => screen.Router.Navigate.Execute(new ProfilePageViewModel(screen, User, _gmlManager))
+            () => screen.Router.Navigate.Execute(new ProfilePageViewModel(screen, User, _gmlManager, LogoutCommand!))
         );
 
         GoModsCommand = ReactiveCommand.CreateFromObservable(
@@ -140,10 +140,17 @@ public class OverviewPageViewModel : PageViewModelBase
             .Subscribe(list =>
             {
                 var total = list.Sum(x => (long)x);
+                _downloadedBytes += total;
                 LoadingSpeed = total > 0 ? $"{FormatBytes(total)}/s" : string.Empty;
             });
 
         LogoutCommand = ReactiveCommand.CreateFromTask(OnLogout);
+
+        CancelCommand = ReactiveCommand.Create(() =>
+        {
+            CanCancel = false;
+            _download?.Cancel();
+        });
 
         PlayCommand = ReactiveCommand.CreateFromTask(StartGame);
 
@@ -240,8 +247,18 @@ public class OverviewPageViewModel : PageViewModelBase
 
     [Reactive] public string? SiteBalance { get; set; }
     [Reactive] public Bitmap? SiteAvatar { get; set; }
+    [Reactive] public bool CanVote { get; set; }
+    [Reactive] public string? PunishmentText { get; set; }
+    [Reactive] public IReadOnlyList<SiteUpdate>? SiteUpdates { get; set; }
+    [Reactive] public bool HasSiteUpdates { get; set; }
+
+    [Reactive] public bool CanCancel { get; set; }
+    public ICommand CancelCommand { get; set; }
 
     private bool _siteProfileLoading;
+    private CancellationTokenSource? _download;
+    private readonly Stopwatch _downloadTime = new();
+    private long _downloadedBytes;
 
     public async void RefreshSiteProfile()
     {
@@ -257,6 +274,12 @@ public class OverviewPageViewModel : PageViewModelBase
                 return;
 
             SiteBalance = profile.Balance;
+            CanVote = profile.CanVote;
+            PunishmentText = profile.Punishments.Count == 0
+                ? null
+                : string.Join("\n", profile.Punishments.Select(c => $"{c.Title}. {c.Reason}"));
+            SiteUpdates = profile.Updates;
+            HasSiteUpdates = profile.Updates.Count > 0;
             SiteAvatar = await site.GetAvatar(profile.AvatarUrl) ?? SiteAvatar;
         }
         finally
@@ -305,10 +328,23 @@ public class OverviewPageViewModel : PageViewModelBase
     {
         LoadedCount = count;
 
-        Description =
+        var description =
             $"{LocalizationService.GetString(SystemConstants.Stay)}: " +
             $"{MaxCount - LoadedCount} " +
             $"{LocalizationService.GetString(SystemConstants.Files)}";
+
+        if (_downloadedBytes > 0)
+            description += $" · скачано {FormatBytes(_downloadedBytes)}";
+
+        // an estimate by the number of files, shown once there is something to count from
+        var seconds = _downloadTime.Elapsed.TotalSeconds;
+        if (seconds > 10 && count > MaxCount / 20 && count < MaxCount)
+        {
+            var left = seconds / count * (MaxCount!.Value - count);
+            description += left < 60 ? " · меньше минуты" : $" · около {Math.Ceiling(left / 60)} мин";
+        }
+
+        Description = description;
     }
 
     private async void SaveSelectedServer(ProfileReadDto? profile)
@@ -328,9 +364,10 @@ public class OverviewPageViewModel : PageViewModelBase
 
     private async Task StartGame()
     {
-        var tokenSource = new CancellationTokenSource();
-        var cancellationToken = tokenSource.Token;
+        var download = _download = new CancellationTokenSource();
         var disposable =  new CompositeDisposable();
+        _downloadedBytes = 0;
+        _downloadTime.Restart();
 
         await ExecuteFromNewThread(async () =>
         {
@@ -341,14 +378,25 @@ public class OverviewPageViewModel : PageViewModelBase
                     LocalizationService.GetString(SystemConstants.CheckingFileIntegrity),
                     true);
 
+                CanCancel = !_backendChecker.IsOffline;
+
                 var profileInfo = await GetProfileInfo();
+                download.Token.ThrowIfCancellationRequested();
 
                 _gmlManager.Gameloader.GameLaunched
                     .ObserveOn(RxApp.MainThreadScheduler)
-                    .Subscribe(c => _mainViewModel._gameLaunched.OnNext(true))
+                    .Subscribe(c =>
+                    {
+                        CanCancel = false;
+                        _mainViewModel._gameLaunched.OnNext(true);
+                    })
                     .DisposeWith(disposable);
 
-                await _gmlManager.Gameloader.StartGameAsync(profileInfo, !_backendChecker.IsOffline);
+                await _gmlManager.Gameloader.StartGameAsync(profileInfo, !_backendChecker.IsOffline, download.Token);
+            }
+            catch (OperationCanceledException) when (download.IsCancellationRequested)
+            {
+                // cancelled by the player: not an error, the next start continues the download
             }
             catch (UnauthorizedAccessException)
             {
@@ -402,6 +450,7 @@ public class OverviewPageViewModel : PageViewModelBase
             }
             finally
             {
+                CanCancel = false;
                 disposable.Dispose();
                 Dispatcher.UIThread.Invoke(() => _mainViewModel._gameLaunched.OnNext(false));
                 UpdateProgress(string.Empty, string.Empty, false);

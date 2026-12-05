@@ -7,11 +7,28 @@
              xmlns:components="clr-namespace:Gml.Launcher.Views.Components"
              xmlns:converters="clr-namespace:Gml.Launcher.Core.Converters"
              xmlns:news="clr-namespace:Gml.Dto.News;assembly=Gml.Dto"
+             xmlns:models="clr-namespace:Gml.Launcher.Models"
+             xmlns:services="clr-namespace:Gml.Launcher.Core.Services"
              mc:Ignorable="d"
              d:DesignWidth="1000"
              d:DesignHeight="600"
              x:DataType="vm:ProfilePageViewModel"
              x:Class="Gml.Launcher.Views.Pages.ProfilePageView">
+
+<UserControl.Styles>
+    <Style Selector="Button.Link">
+        <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="16, 10" />
+        <Setter Property="Margin" Value="0, 0, 10, 10" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.Link.Primary">
+        <Setter Property="Background" Value="{DynamicResource PrimaryColor}" />
+    </Style>
+</UserControl.Styles>
 
 <Grid>
     <!-- Фон -->
@@ -38,8 +55,6 @@
                                            SkinUrl="{Binding TextureUrl, Converter={converters:NoiseStringAddConverter}}"
                                            VerticalAlignment="Top">
 
-                <components:ProfileInfoComponent />
-
                 <!-- Кнопки -->
                 <StackPanel Orientation="Horizontal"
                             Spacing="20"
@@ -57,9 +72,75 @@
                                           HorizontalAlignment="Center" />
                 </StackPanel>
             </components:ProfileUserControl>
-            <!-- Новый широкий пустой блок -->
-                <Border Grid.Row="2"
-                        Grid.Column="2"
+            <Grid Grid.Row="2" Grid.Column="2" RowDefinitions="Auto, Auto, Auto, *">
+
+                <!-- Data of the player from the site -->
+                <ItemsControl Grid.Row="0" ItemsSource="{Binding Stats}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:SiteStat">
+                            <Border Background="{DynamicResource FrameBackgroundColor}"
+                                    CornerRadius="12"
+                                    Padding="14, 8"
+                                    MinWidth="125"
+                                    Margin="0, 0, 10, 10">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding Title}"
+                                               Foreground="{DynamicResource ContentColor}"
+                                               FontSize="12" />
+                                    <TextBlock Text="{Binding Value}"
+                                               Foreground="{Binding ValueBrush}"
+                                               FontSize="17"
+                                               FontWeight="Bold" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Active bans and mutes -->
+                <ItemsControl Grid.Row="1" ItemsSource="{Binding Punishments}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="services:SitePunishment">
+                            <Border Background="#4D7f1d1d"
+                                    BorderBrush="#f87171"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    Padding="14, 8"
+                                    Margin="0, 0, 0, 10">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" Foreground="#f87171" FontWeight="Bold" />
+                                    <TextBlock Text="{Binding Reason}" Foreground="White" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Sections of the site -->
+                <WrapPanel Grid.Row="2">
+                    <Button Classes="Link Primary" Content="Пополнить"
+                            Command="{Binding OpenLinkCommand}" CommandParameter="https://magcent.ru/shop/offers" />
+                    <Button Classes="Link" Content="Магазин"
+                            Command="{Binding OpenLinkCommand}" CommandParameter="https://magcent.ru/shop" />
+                    <Button Classes="Link" Command="{Binding OpenLinkCommand}"
+                            CommandParameter="https://magcent.ru/vote">
+                        <StackPanel Orientation="Horizontal" Spacing="7">
+                            <Ellipse Width="8" Height="8" Fill="#22c55e" VerticalAlignment="Center"
+                                     IsVisible="{Binding CanVote}" />
+                            <TextBlock Text="Голосовать" />
+                        </StackPanel>
+                    </Button>
+                    <Button Classes="Link" Content="Поддержка"
+                            Command="{Binding OpenLinkCommand}" CommandParameter="https://magcent.ru/support" />
+                    <Button Classes="Link" Content="Выйти из аккаунта" Command="{Binding LogoutCommand}" />
+                </WrapPanel>
+
+                <Border Grid.Row="3"
                         Background="#4D000000"
                         BorderBrush="#fb7305"
                         BorderThickness="1"
@@ -117,6 +198,7 @@
                     <!--     </StackPanel> -->
                     <!-- </ScrollViewer> -->
                 </Border>
+            </Grid>
         </Grid>
     </Border>
 </Grid>

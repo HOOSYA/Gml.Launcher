@@ -64,7 +64,7 @@
 
     <Style Selector="controls|GmlButton.Icon">
 
-        <Setter Property="CornerRadius" Value="50" />
+        <Setter Property="CornerRadius" Value="13" />
         <Setter Property="Height" Value="50" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="Width" Value="50" />
@@ -90,7 +90,7 @@
     </Style>
     <Style Selector="controls|GmlButton.TextIcon">
 
-        <Setter Property="CornerRadius" Value="50" />
+        <Setter Property="CornerRadius" Value="13" />
         <Setter Property="Height" Value="50" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="Padding" Value="10, 0, 20, 0" />
@@ -126,7 +126,7 @@
 
     <Style Selector="controls|GmlButton.Text">
 
-        <Setter Property="CornerRadius" Value="50" />
+        <Setter Property="CornerRadius" Value="13" />
         <Setter Property="Height" Value="50" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="Padding" Value="20, 0, 20 0" />
@@ -154,7 +154,7 @@
     </Style>
     <Style Selector="controls|GmlButton.DropDown">
 
-        <Setter Property="CornerRadius" Value="50" />
+        <Setter Property="CornerRadius" Value="13" />
         <Setter Property="Height" Value="50" />
         <Setter Property="FontWeight" Value="Bold" />
         <Setter Property="Padding" Value="10, 0, 0, 0" />
@@ -187,14 +187,14 @@
                         </StackPanel>
                         <Rectangle Grid.Column="1"
                                    Margin="15 0 0 0"
-                                   Fill="#20000000"
+                                   Fill="#330D0F12"
                                    Width="1" />
                         <Button Grid.Column="2"
                                 Flyout="{TemplateBinding FlyoutContent}"
                                 Classes="Ghost">
 
                             <Button.Content>
-                                <Svg Path="/Assets/Images/down.svg"
+                                <Svg Path="/Assets/Images/down-dark.svg"
                                      Width="24"
                                      Height="24" />
                             </Button.Content>
@@ -233,9 +233,13 @@
         <Setter Property="Background" Value="{StaticResource PrimaryColorHover}" />
     </Style>
 
-    <Style Selector="controls|GmlButton.Primary:disabled /template/ Button /template/ ContentPresenter">
-        <Setter Property="Background" Value="{StaticResource FormBackgroundHoverColor}" />
-        <Setter Property="BorderBrush" Value="{StaticResource FormBorderHoverColor}" />
+    <Style Selector="controls|GmlButton.Primary /template/ TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource OnPrimaryColor}" />
+        <Setter Property="FontWeight" Value="ExtraBold" />
+    </Style>
+
+    <Style Selector="controls|GmlButton.Primary:disabled">
+        <Setter Property="Opacity" Value="0.5" />
     </Style>
 
 

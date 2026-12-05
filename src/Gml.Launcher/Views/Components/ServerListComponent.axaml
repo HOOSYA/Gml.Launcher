@@ -14,7 +14,9 @@
             ClipToBounds="True"
             MaxHeight="350"
             Padding="5"
-            CornerRadius="50">
+            BorderBrush="{StaticResource FrameBackgroundBorderColor}"
+            BorderThickness="1"
+            CornerRadius="18">
 
         <Grid>
             <components:LoadingControl
@@ -34,14 +36,16 @@
                         <Setter Property="Width" Value="40" />
                         <Setter Property="Height" Value="40" />
                         <Setter Property="Padding" Value="0" />
-                        <Setter Property="CornerRadius" Value="50" />
+                        <Setter Property="CornerRadius" Value="13" />
                         <Setter Property="Cursor" Value="Hand" />
                     </Style>
                     <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
                         <Setter Property="Background" Value="{StaticResource SecondaryColorHover}" />
                     </Style>
                     <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
-                        <Setter Property="Background" Value="{StaticResource PrimaryColor}" />
+                        <Setter Property="Background" Value="{StaticResource TintStrongColor}" />
+                        <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}" />
+                        <Setter Property="BorderThickness" Value="1" />
                     </Style>
                 </ListBox.Styles>
 

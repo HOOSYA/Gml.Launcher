@@ -22,17 +22,24 @@
         <Setter Property="CornerRadius" Value="12" />
         <Setter Property="Padding" Value="16, 10" />
         <Setter Property="Margin" Value="0, 0, 10, 10" />
+        <Setter Property="BorderBrush" Value="{DynamicResource FrameBackgroundBorderColor}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Cursor" Value="Hand" />
     </Style>
     <Style Selector="Button.Link.Primary">
         <Setter Property="Background" Value="{DynamicResource PrimaryColor}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryColor}" />
+    </Style>
+    <Style Selector="Button.Link.Primary:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource PrimaryColorHover}" />
+        <Setter Property="Foreground" Value="{DynamicResource OnPrimaryColor}" />
     </Style>
 </UserControl.Styles>
 
 <Grid>
     <!-- Фон -->
-    <components:BackgroundComponent Classes="Image" Source="/Assets/Images/background3.png" />
+    <components:BackgroundComponent Classes="Image" Source="/Assets/Images/bg-site.jpg" />
 
     <Border Padding="25" CornerRadius="12">
         <Grid ColumnDefinitions="300, 30, 0.65*" RowDefinitions="Auto, 30, *">
@@ -67,7 +74,7 @@
                                           Command="{Binding OpenLinkCommand}"
                                           CommandParameter="https://magcent.ru/skin-api"
                                           IconSize="22"
-                                          IconPath="/Assets/Images/profile.svg"
+                                          IconPath="/Assets/Images/profile-dark.svg"
                                           Text="{x:Static lang:Resources.Cabinet}"
                                           HorizontalAlignment="Center" />
                 </StackPanel>
@@ -84,7 +91,9 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate x:DataType="models:SiteStat">
                             <Border Background="{DynamicResource FrameBackgroundColor}"
-                                    CornerRadius="12"
+                                    BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
+                                    BorderThickness="1"
+                                    CornerRadius="13"
                                     Padding="14, 8"
                                     MinWidth="125"
                                     Margin="0, 0, 10, 10">
@@ -141,10 +150,10 @@
                 </WrapPanel>
 
                 <Border Grid.Row="3"
-                        Background="#4D000000"
-                        BorderBrush="#fb7305"
+                        Background="{DynamicResource FrameBackgroundColor}"
+                        BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
                         BorderThickness="1"
-                        CornerRadius="12"
+                        CornerRadius="20"
                         Padding="20,12,20,12"
                         Opacity="1">
                     <!-- News -->

@@ -15,9 +15,9 @@
         <!-- Set Defaults -->
         <Setter Property="Template">
             <ControlTemplate>
-                <Svg Path="/Assets/Images/logo.svg"
-                     Width="{TemplateBinding Size}"
-                     Height="{TemplateBinding Size}" />
+                <Image Source="/Assets/Images/logo-site.png"
+                       Width="{TemplateBinding Size}"
+                       Height="{TemplateBinding Size}" />
             </ControlTemplate>
         </Setter>
     </Style>
@@ -28,13 +28,13 @@
             <ControlTemplate>
                 <StackPanel Orientation="Horizontal"
                             Spacing="15">
-                    <Svg Path="/Assets/Images/logo.svg"
-                         Width="{TemplateBinding Size}"
-                         Height="{TemplateBinding Size}" />
+                    <Image Source="/Assets/Images/logo-site.png"
+                           Width="56"
+                           Height="56" />
                     <TextBlock Text="MAGCENT.RU"
                                VerticalAlignment="Center"
                                FontSize="26"
-                               FontWeight="Bold"
+                               FontWeight="Black"
                                Foreground="{StaticResource HeadlineColor}" />
                 </StackPanel>
             </ControlTemplate>

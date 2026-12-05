@@ -13,7 +13,7 @@
              x:Class="Gml.Launcher.Views.Pages.SettingsPageView">
     <Grid>
         <!-- Background -->
-        <components:BackgroundComponent Classes="Image" Source="/Assets/Images/background3.png" />
+        <components:BackgroundComponent Classes="Image" Source="/Assets/Images/bg-site.jpg" />
         <components:BackgroundComponent Grid.Column="0" />
         <Border Padding="20">
             <Grid ColumnDefinitions="350, 30, .6*, 30 0.2*" RowDefinitions="Auto, 30, *">

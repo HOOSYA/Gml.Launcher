@@ -41,7 +41,7 @@
 
                 <Grid>
                     <!-- Background -->
-                    <components:BackgroundComponent Classes="Image" Source="/Assets/Images/background1.png" />
+                    <components:BackgroundComponent Classes="Image" Source="/Assets/Images/bg-site.jpg" />
 
                     <Rectangle Fill="{DynamicResource BackgroundOverlay}" />
 

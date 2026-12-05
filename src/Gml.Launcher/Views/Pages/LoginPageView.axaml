@@ -17,7 +17,8 @@
 
         <!-- Background -->
         <!-- <components:BackgroundComponent /> -->
-        <components:BackgroundComponent Classes="Image" Source="/Assets/Images/background2.png" />
+        <components:BackgroundComponent Classes="Image" Source="/Assets/Images/bg-hero.jpg" />
+        <Rectangle Fill="#990D0F12" />
         <components:StackFrameBorder VerticalAlignment="Center"
                                      HorizontalAlignment="Center"
                                      Width="380"
@@ -57,7 +58,7 @@
                                   IsVisible="{Binding IsNotProcessing}"
                                   IsEnabled="{Binding BackendIsActive}"
                                   Classes="TextIcon Primary"
-                                  IconPath="/Assets/Images/login.svg"
+                                  IconPath="/Assets/Images/login-dark.svg"
                                   IconSize="24"
                                   FontWeight="Bold"
                                   Text="{x:Static lang:Resources.AuthButtonText}" />

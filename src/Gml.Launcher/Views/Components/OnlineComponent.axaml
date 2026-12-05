@@ -23,6 +23,8 @@
             <ControlTemplate>
                 <!-- Component Border -->
                 <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
+                        BorderThickness="1"
                         Padding="10, 8, 15, 8"
                         CornerRadius="12"
                         VerticalAlignment="{TemplateBinding VerticalAlignment}"
@@ -30,7 +32,7 @@
                     <Grid ColumnDefinitions="Auto, 10, Auto">
 
                         <!-- Icon -->
-                        <Border Background="{DynamicResource PrimaryColor}"
+                        <Border Background="{DynamicResource TintColor}"
                                 VerticalAlignment="Center"
                                 HorizontalAlignment="Center"
                                 Padding="12"

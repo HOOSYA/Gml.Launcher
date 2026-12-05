@@ -8,7 +8,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="Assets/Styles/Colors.axaml" />
             </ResourceDictionary.MergedDictionaries>
-            <FontFamily x:Key="ManropeFont">avares://Gml.Launcher/Assets/Fonts#Manrope</FontFamily>
+            <!-- the font of the site; the key keeps its old name for the pages that use it -->
+            <FontFamily x:Key="ManropeFont">/Assets/Fonts#Nunito</FontFamily>
         </ResourceDictionary>
     </Application.Resources>
 

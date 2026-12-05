@@ -12,12 +12,14 @@
         <Setter Property="BorderBrush" Value="{DynamicResource BadgeBorder}" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Padding" Value="10, 5" />
-        <Setter Property="CornerRadius" Value="50" />
+        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
         <Setter Property="Foreground" Value="{DynamicResource ContentColor}" />
 
         <Setter Property="Template">
             <ControlTemplate>
                 <Border BorderBrush="{TemplateBinding BorderBrush}"
+                        Background="{TemplateBinding Background}"
                         HorizontalAlignment="Left"
                         VerticalAlignment="Top"
                         CornerRadius="{TemplateBinding CornerRadius}"

@@ -1,34 +1,45 @@
 ﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <SolidColorBrush x:Key="PrimaryColor">#f99c06</SolidColorBrush> <!--Основной цвет 35afd9-->
-    <SolidColorBrush x:Key="PrimaryColorHover">#fb7305</SolidColorBrush><!--Кнопка играть сменить скин при наведении 2f84be-->
-    <SolidColorBrush x:Key="PrimaryTransparentColor">Transparent</SolidColorBrush> <!--Основной второстепенный цвет полупрозрачный-->
+    <!-- The palette of the magcent.ru theme: near black panels, a light grey accent -->
+    <SolidColorBrush x:Key="PrimaryColor">#D7DCE4</SolidColorBrush> <!--Акцент: главные кнопки-->
+    <SolidColorBrush x:Key="PrimaryColorHover">#FFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="OnPrimaryColor">#0D0F12</SolidColorBrush> <!--Текст и значки на акценте-->
+    <SolidColorBrush x:Key="PrimaryTransparentColor">Transparent</SolidColorBrush>
 
     <SolidColorBrush x:Key="HeadlineColor">#FFFFFF</SolidColorBrush> <!--Цвет текста заголовков-->
-    <SolidColorBrush x:Key="ContentColor">#FFFFFF</SolidColorBrush> <!--Цвет текста-->
+    <SolidColorBrush x:Key="ContentColor">#C9CDD4</SolidColorBrush> <!--Цвет текста-->
+    <SolidColorBrush x:Key="MutedColor">#8E949E</SolidColorBrush> <!--Подписи-->
 
-    <SolidColorBrush x:Key="BackgroundColor">#FFFFFF</SolidColorBrush> <!--Цвет фона лаунчера-->
+    <SolidColorBrush x:Key="BackgroundColor">#0D0F12</SolidColorBrush> <!--Цвет фона лаунчера-->
 
-    <SolidColorBrush x:Key="FrameBackgroundColor">#50000000</SolidColorBrush> <!--Цвет фона для блоков на страницах-->
-    <SolidColorBrush x:Key="FrameBackgroundBorderColor">#fb7305</SolidColorBrush> <!--Цвет обводки для блоков 2f84be-->
+    <SolidColorBrush x:Key="FrameBackgroundColor">#EB121418</SolidColorBrush> <!--Панели и карточки-->
+    <SolidColorBrush x:Key="FrameBackgroundBorderColor">#1FD7DCE4</SolidColorBrush>
+    <SolidColorBrush x:Key="TintColor">#17D7DCE4</SolidColorBrush> <!--Подложка значков и обычных кнопок-->
+    <SolidColorBrush x:Key="TintStrongColor">#2ED7DCE4</SolidColorBrush>
 
-    <SolidColorBrush x:Key="SecondaryColor">#141414</SolidColorBrush> <!--Второстепенный цвет (Настройки) 2f84be-->
-    <SolidColorBrush x:Key="SecondaryColorHover">#f99c06</SolidColorBrush> <!--При наведении 35afd9-->
+    <SolidColorBrush x:Key="SecondaryColor">#F2121418</SolidColorBrush> <!--Боковая панель и круглые кнопки-->
+    <SolidColorBrush x:Key="SecondaryColorHover">#2ED7DCE4</SolidColorBrush>
 
-    <SolidColorBrush x:Key="FormBackgroundColor">Transparent</SolidColorBrush> <!--Фон окна ввода и кнопок-->
-    <SolidColorBrush x:Key="FormBackgroundHoverColor">#141414</SolidColorBrush> <!--Фон поля вода при наведении 2f84be-->
-    <SolidColorBrush x:Key="FormBorderColor">#fb7305</SolidColorBrush> <!--Цвет обводки полей для ввода 2f84be-->
-    <SolidColorBrush x:Key="FormBorderHoverColor">#fb7305</SolidColorBrush> <!--Цвет обводки при наведении 2f84be-->
+    <SolidColorBrush x:Key="FormBackgroundColor">#17D7DCE4</SolidColorBrush> <!--Фон полей ввода и кнопок-->
+    <SolidColorBrush x:Key="FormBackgroundHoverColor">#2ED7DCE4</SolidColorBrush>
+    <SolidColorBrush x:Key="FormBorderColor">#1FD7DCE4</SolidColorBrush>
+    <SolidColorBrush x:Key="FormBorderHoverColor">#4DD7DCE4</SolidColorBrush>
 
+    <SolidColorBrush x:Key="BadgeBorder">#1FD7DCE4</SolidColorBrush>
 
-    <SolidColorBrush x:Key="BadgeBorder">#20FFFFFF</SolidColorBrush>
+    <!-- shade under the text on the pictures: dark on the left, open on the right -->
+    <LinearGradientBrush x:Key="HeroShade" StartPoint="0%, 50%" EndPoint="100%, 50%">
+        <GradientStop Offset="0" Color="#F20D0F12" />
+        <GradientStop Offset="0.55" Color="#A60D0F12" />
+        <GradientStop Offset="1" Color="#400D0F12" />
+    </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="ProfileLinearGradient" StartPoint="50%, -80%" EndPoint="50%, 100%" Opacity=".3">
         <LinearGradientBrush.GradientStops>
             <GradientStop Offset="0" Color="Transparent" />
-            <GradientStop Offset="0.1" Color="#10018A44" />
-            <GradientStop Offset="1" Color="#018A44" />
+            <GradientStop Offset="0.1" Color="#10D7DCE4" />
+            <GradientStop Offset="1" Color="#80D7DCE4" />
         </LinearGradientBrush.GradientStops>
     </LinearGradientBrush>
 

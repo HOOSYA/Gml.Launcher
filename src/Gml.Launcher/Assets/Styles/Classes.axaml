@@ -10,7 +10,7 @@
     </Design.PreviewWith>
 
     <Style Selector="TextBlock">
-        <Setter Property="FontFamily" Value="Manrope" />
+        <Setter Property="FontFamily" Value="{StaticResource ManropeFont}" />
     </Style>
 
     <Style Selector="TextBlock.FormText">
@@ -38,6 +38,16 @@
         <Setter Property="BorderBrush" Value="{DynamicResource PrimaryColor}" />
     </Style>
 
+    <Style Selector="CheckBox.FormCheckBox:checked /template/ Path#CheckGlyph">
+        <Setter Property="Fill" Value="{DynamicResource OnPrimaryColor}" />
+    </Style>
+    <Style Selector="CheckBox.FormCheckBox /template/ Border#NormalRectangle">
+        <Setter Property="BorderBrush" Value="{DynamicResource FormBorderHoverColor}" />
+        <Setter Property="Background" Value="{DynamicResource TintColor}" />
+    </Style>
+    <Style Selector="Slider.FormSlider /template/ RepeatButton#PART_IncreaseButton /template/ Border#TrackBackground">
+        <Setter Property="Background" Value="{DynamicResource TintStrongColor}" />
+    </Style>
     <Style Selector="TextBlock.HeadlineText">
         <Setter Property="Margin" Value="0, 0, 0, 8" />
         <Setter Property="Foreground" Value="{DynamicResource HeadlineColor}" />
@@ -51,7 +61,7 @@
         <Setter Property="Background" Value="{DynamicResource FormBackgroundColor}" />
         <Setter Property="BorderBrush" Value="{DynamicResource FormBorderColor}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="CornerRadius" Value="13" />
         <Setter Property="Padding" Value="15" />
     </Style>
     <Style Selector="TextBox.FormBox:pointerover /template/  Border#PART_BorderElement">
@@ -83,7 +93,7 @@
         <Setter Property="BorderBrush" Value="{DynamicResource FrameBackgroundBorderColor}" />
         <Setter Property="Foreground" Value="{DynamicResource ContentColor}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="CornerRadius" Value="13" />
         <Setter Property="Padding" Value="20, 15, 5, 15" />
         <Setter Property="FontWeight" Value="Medium" />
     </Style>

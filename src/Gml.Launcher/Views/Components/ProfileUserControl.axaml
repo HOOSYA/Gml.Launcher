@@ -19,7 +19,7 @@
                                            Padding="0">
                     <Grid RowDefinitions="Auto, *">
                         <Grid>
-                            <Border Padding="0, 60, 0, 0" Height="400">
+                            <Border Padding="0, 60, 0, 0" Height="365">
                                 <Grid ClipToBounds="True">
                                     <controls:LoadingControl Background="Transparent"
                                                              Foreground="{DynamicResource PrimaryColor}"
@@ -28,7 +28,7 @@
                                         <Path Canvas.Bottom="0"
                                               Data="M 0 0 L 0 0 L 60 0 L 290 0 L 350 0 L 350 0 Z"
                                               Fill="{DynamicResource ProfileLinearGradient}" />
-                                        <Path Stroke="{DynamicResource PrimaryColor}"
+                                        <Path Stroke="{DynamicResource FormBorderHoverColor}"
                                               Canvas.Bottom="0"
                                               StrokeThickness="2"
                                               Data="M 0 0 L 60 0 L 290 0 L 350 0" />

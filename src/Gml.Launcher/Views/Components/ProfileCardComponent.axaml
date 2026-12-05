@@ -16,6 +16,8 @@
             <ControlTemplate>
                 <Button Command="{TemplateBinding Command}"
                         Background="{TemplateBinding Background}"
+                        BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
+                        BorderThickness="1"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         Padding="10, 8, 15, 8"
                         VerticalAlignment="Stretch"
@@ -28,7 +30,7 @@
                                 CornerRadius="12"
                                 ClipToBounds="True"
                                 VerticalAlignment="Center"
-                                Background="{DynamicResource PrimaryColor}">
+                                Background="{DynamicResource TintColor}">
                             <Panel>
                                 <Svg Path="/Assets/Images/profile.svg"
                                      Width="18"

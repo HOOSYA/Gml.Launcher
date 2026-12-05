@@ -58,7 +58,7 @@
 
                     <StackPanel Spacing="10" Orientation="Horizontal">
                         <controls:GmlButton Classes="TextIcon Primary DropDown"
-                                            IconPath="/Assets/Images/login.svg"
+                                            IconPath="/Assets/Images/login-dark.svg"
                                             Command="{TemplateBinding PlayCommand}"
                                             IconSize="24"
                                             FontSize="16"

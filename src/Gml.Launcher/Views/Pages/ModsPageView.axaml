@@ -11,7 +11,7 @@
              x:DataType="vm:ModsPageViewModel">
     <Grid>
         <!-- Background -->
-        <components:BackgroundComponent Classes="Image" Source="/Assets/Images/background3.png" />
+        <components:BackgroundComponent Classes="Image" Source="/Assets/Images/bg-site.jpg" />
         <Rectangle Fill="{DynamicResource BackgroundOverlay}" />
 
         <Border Padding="20">

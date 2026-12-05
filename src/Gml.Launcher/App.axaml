@@ -38,6 +38,7 @@
         <StyleInclude Source="Assets/Styles/Classes.axaml" />
 
         <StyleInclude Source="avares://GamerVII.Notification.Avalonia/Themes/Generic.xaml" />
+        <StyleInclude Source="/Assets/Styles/Notifications.axaml" />
 
     </Application.Styles>
 </Application>

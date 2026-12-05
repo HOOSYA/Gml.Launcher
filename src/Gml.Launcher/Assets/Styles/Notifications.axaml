@@ -1,0 +1,117 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:cc="clr-namespace:GamerVII.Notification.Avalonia.Controls;assembly=GamerVII.Notification.Avalonia">
+
+    <!-- Overrides the look of the library: small cards under the window buttons on the right,
+         instead of wide bars across the window. Include after the library theme. -->
+
+    <Style Selector="cc|NotificationMessageContainer">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Margin" Value="0, 42, 16, 0" />
+        <Setter Property="Width" Value="320" />
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <StackPanel Spacing="8" />
+            </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <!-- no background: clicks between the cards reach the page -->
+                <ItemsPresenter />
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- The colour given by the code (error, success, information) is shown as a stripe on the left -->
+    <Style Selector="cc|NotificationMessage">
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Classes.start="{Binding StartAnimation, RelativeSource={RelativeSource TemplatedParent}}"
+                        Classes.dismiss="{Binding DismissAnimation, RelativeSource={RelativeSource TemplatedParent}}"
+                        Background="#F7121418"
+                        BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
+                        BorderThickness="1"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True"
+                        BoxShadow="0 6 18 0 #60000000">
+                    <Grid ColumnDefinitions="4, *, Auto">
+
+                        <Border Background="{TemplateBinding Background}" />
+
+                        <StackPanel Grid.Column="1" Margin="12, 10, 6, 10" Spacing="3">
+                            <TextBlock Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"
+                                       IsVisible="{Binding HeaderVisibility, RelativeSource={RelativeSource TemplatedParent}}"
+                                       Foreground="{DynamicResource HeadlineColor}"
+                                       FontSize="13"
+                                       FontWeight="Bold"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Message, RelativeSource={RelativeSource TemplatedParent}}"
+                                       IsVisible="{Binding MessageVisibility, RelativeSource={RelativeSource TemplatedParent}}"
+                                       Foreground="{DynamicResource ContentColor}"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"
+                                       MaxLines="6"
+                                       TextTrimming="CharacterEllipsis" />
+                            <ItemsControl ItemsSource="{Binding Buttons, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Margin="0, 6, 0, 0">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                            <ContentControl Content="{TemplateBinding AdditionalContentBottom}" />
+                        </StackPanel>
+
+                        <Button Grid.Column="2"
+                                Classes="NotificationClose"
+                                VerticalAlignment="Top"
+                                Command="{Binding CloseCommand, RelativeSource={RelativeSource TemplatedParent}}"
+                                CommandParameter="{Binding RelativeSource={RelativeSource TemplatedParent}}"
+                                IsVisible="{Binding CloseButtonVisible, RelativeSource={RelativeSource TemplatedParent}}">
+                            <Path Data="M 0 0 L 8 8 M 8 0 L 0 8"
+                                  Stroke="{DynamicResource MutedColor}"
+                                  StrokeThickness="1.6" />
+                        </Button>
+
+                        <ContentControl Grid.ColumnSpan="3"
+                                        VerticalAlignment="Bottom"
+                                        Content="{TemplateBinding OverlayContent}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="Button.NotificationClose">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Padding" Value="10" />
+        <Setter Property="Margin" Value="0, 2, 2, 0" />
+        <Setter Property="Cursor" Value="Hand" />
+    </Style>
+
+    <Style Selector="cc|NotificationMessageButton">
+        <Setter Property="Margin" Value="0, 0, 6, 4" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{DynamicResource TintColor}"
+                        CornerRadius="8"
+                        Padding="10, 6">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      Foreground="{DynamicResource HeadlineColor}"
+                                      FontSize="12"
+                                      FontWeight="SemiBold" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="cc|NotificationMessageButton:pointerover /template/ Border">
+        <Setter Property="Background" Value="{DynamicResource TintStrongColor}" />
+    </Style>
+    <Style Selector="cc|NotificationMessageButton:disabled">
+        <Setter Property="Opacity" Value=".5" />
+    </Style>
+</Styles>

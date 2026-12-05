@@ -20,8 +20,17 @@
         <Style Selector="Button.Card">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Padding" Value="0" />
-            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="13" />
             <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+        <!-- Everything in the footer is one family: 50 high, radius 13, the same fill and border -->
+        <Style Selector="components|GmlButton.Footer">
+            <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FrameBackgroundBorderColor}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="13" />
+            <Setter Property="Height" Value="50" />
         </Style>
     </UserControl.Styles>
 
@@ -104,7 +113,7 @@
                       ColumnDefinitions="Auto, *, Auto">
 
                     <!-- Online, with the list of servers on click -->
-                    <Button Grid.Column="0" Classes="Card" Cursor="Hand" VerticalAlignment="Bottom">
+                    <Button Grid.Column="0" Classes="Card" Cursor="Hand" VerticalAlignment="Center">
                         <components:OnlineComponent
                             Online="{Binding ListViewModel.SelectedProfile.Servers,
                             Converter={converters:SumServersOnlineConverter}}"
@@ -138,8 +147,8 @@
 
                     <!-- Download progress fills the room between the counter and the links -->
                     <components:ProgressBar Grid.Column="1"
-                                            Margin="12, 0"
-                                            VerticalAlignment="Bottom"
+                                            Margin="10, 0"
+                                            VerticalAlignment="Center"
                                             IsVisible="{Binding IsProcessing}"
                                             Headline="{Binding Headline}"
                                             Description="{Binding Description}"
@@ -158,6 +167,7 @@
 
                     <StackPanel Grid.Column="2"
                                 Orientation="Horizontal"
+                                VerticalAlignment="Center"
                                 Spacing="10">
 
                         <components:GmlButton IconPath="/Assets/Images/discord.svg"
@@ -165,7 +175,7 @@
                                               Padding="0, 2, 0, 0"
                                               Command="{Binding OpenLinkCommand}"
                                               CommandParameter="https://discord.gg/Yq5kbgB5cz"
-                                              Classes="Icon Additional"
+                                              Classes="Icon Additional Footer"
                                               Text="{x:Static lang:Resources.Website}" />
 
                         <components:GmlButton IconPath="/Assets/Images/vk.svg"
@@ -173,7 +183,7 @@
                                               Padding="0, 2, 0, 0"
                                               Command="{Binding OpenLinkCommand}"
                                               CommandParameter="https://vk.com/magcent"
-                                              Classes="Icon Additional"
+                                              Classes="Icon Additional Footer"
                                               Text="{x:Static lang:Resources.Website}" />
 
                         <components:GmlButton IconPath="/Assets/Images/app.svg"
@@ -181,7 +191,7 @@
                                               Command="{Binding OpenLinkCommand}"
                                               CommandParameter="https://magcent.ru"
                                               Padding="15, 0, 15, 0"
-                                              Classes="TextIcon Additional"
+                                              Classes="TextIcon Additional Footer"
                                               Text="{x:Static lang:Resources.Website}" />
 
                     </StackPanel>

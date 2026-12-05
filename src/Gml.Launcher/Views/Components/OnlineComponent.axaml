@@ -27,7 +27,7 @@
                         BorderThickness="1"
                         Padding="6, 0, 15, 0"
                         Height="50"
-                        CornerRadius="12"
+                        CornerRadius="13"
                         VerticalAlignment="{TemplateBinding VerticalAlignment}"
                         HorizontalAlignment="Left">
                     <Grid ColumnDefinitions="Auto, 10, Auto">

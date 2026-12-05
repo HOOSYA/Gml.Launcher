@@ -10,7 +10,7 @@
     <!-- The player: the same card as the online counter, avatar of the site in place of the icon -->
     <Style Selector="controls|ProfileCardComponent">
         <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
-        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="CornerRadius" Value="13" />
 
         <Setter Property="Template">
             <ControlTemplate>

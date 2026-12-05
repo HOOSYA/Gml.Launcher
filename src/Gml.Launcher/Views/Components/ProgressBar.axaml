@@ -13,9 +13,9 @@
 
     <!-- State of a download: one panel as high as the footer, the progress line along its bottom edge -->
     <Style Selector="controls|ProgressBar">
-        <Setter Property="Background" Value="{DynamicResource SecondaryColor}" />
+        <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
         <Setter Property="BorderBrush" Value="{DynamicResource FrameBackgroundBorderColor}" />
-        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="CornerRadius" Value="13" />
         <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Height" Value="50" />
 

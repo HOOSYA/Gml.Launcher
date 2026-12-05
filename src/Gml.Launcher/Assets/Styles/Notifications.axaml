@@ -23,24 +23,39 @@
         </Setter>
     </Style>
 
-    <!-- The colour given by the code (error, success, information) is shown as a stripe on the left -->
+    <!-- A panel like the others of the launcher. The colour given by the code (error, success, information)
+         fills the rounded square of the icon. -->
     <Style Selector="cc|NotificationMessage">
-        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="CornerRadius" Value="13" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Classes.start="{Binding StartAnimation, RelativeSource={RelativeSource TemplatedParent}}"
                         Classes.dismiss="{Binding DismissAnimation, RelativeSource={RelativeSource TemplatedParent}}"
-                        Background="#F7121418"
+                        Background="{DynamicResource FrameBackgroundColor}"
                         BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
                         BorderThickness="1"
                         CornerRadius="{TemplateBinding CornerRadius}"
-                        ClipToBounds="True"
-                        BoxShadow="0 6 18 0 #60000000">
-                    <Grid ColumnDefinitions="4, *, Auto">
+                        Margin="0, 8, 0, 0"
+                        ClipToBounds="True">
+                    <Grid ColumnDefinitions="Auto, *, Auto">
 
-                        <Border Background="{TemplateBinding Background}" />
+                        <Border Width="32"
+                                Height="32"
+                                CornerRadius="10"
+                                Margin="10, 10, 0, 10"
+                                VerticalAlignment="Top"
+                                Background="{TemplateBinding Background}">
+                            <!-- bell -->
+                            <Path Data="M 7 0 C 4.2 0 2.5 2.2 2.5 5 L 2.5 8.5 L 0.5 11.5 L 13.5 11.5 L 11.5 8.5 L 11.5 5 C 11.5 2.2 9.8 0 7 0 Z M 5 13 C 5 14.1 5.9 15 7 15 C 8.1 15 9 14.1 9 13 Z"
+                                  Fill="{DynamicResource HeadlineColor}"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center" />
+                        </Border>
 
-                        <StackPanel Grid.Column="1" Margin="12, 10, 6, 10" Spacing="3">
+                        <StackPanel Grid.Column="1"
+                                    Margin="10, 10, 2, 10"
+                                    Spacing="2"
+                                    VerticalAlignment="Center">
                             <TextBlock Text="{Binding Header, RelativeSource={RelativeSource TemplatedParent}}"
                                        IsVisible="{Binding HeaderVisibility, RelativeSource={RelativeSource TemplatedParent}}"
                                        Foreground="{DynamicResource HeadlineColor}"
@@ -49,8 +64,9 @@
                                        TextWrapping="Wrap" />
                             <TextBlock Text="{Binding Message, RelativeSource={RelativeSource TemplatedParent}}"
                                        IsVisible="{Binding MessageVisibility, RelativeSource={RelativeSource TemplatedParent}}"
-                                       Foreground="{DynamicResource ContentColor}"
+                                       Foreground="{DynamicResource MutedColor}"
                                        FontSize="12"
+                                       FontWeight="SemiBold"
                                        TextWrapping="Wrap"
                                        MaxLines="6"
                                        TextTrimming="CharacterEllipsis" />
@@ -87,8 +103,9 @@
 
     <Style Selector="Button.NotificationClose">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Padding" Value="10" />
-        <Setter Property="Margin" Value="0, 2, 2, 0" />
+        <Setter Property="Padding" Value="7" />
+        <Setter Property="Margin" Value="0, 6, 6, 0" />
+        <Setter Property="CornerRadius" Value="9" />
         <Setter Property="Cursor" Value="Hand" />
     </Style>
 

@@ -297,6 +297,12 @@ namespace Gml.Launcher.Assets.Resources {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Auth error.
         /// </summary>
+        public static string AuthServiceUnavailable {
+            get {
+                return ResourceManager.GetString("AuthServiceUnavailable", resourceCulture);
+            }
+        }
+        
         public static string InvalidAuthData {
             get {
                 return ResourceManager.GetString("InvalidAuthData", resourceCulture);

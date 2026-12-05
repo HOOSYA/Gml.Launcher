@@ -144,6 +144,9 @@
   <data name="InvalidAuthData" xml:space="preserve">
     <value>Auth error</value>
   </data>
+  <data name="AuthServiceUnavailable" xml:space="preserve">
+    <value>The sign-in service is not responding. Try again later.</value>
+  </data>
   <data name="LostConnection" xml:space="preserve">
     <value>Lost connection to server</value>
   </data>

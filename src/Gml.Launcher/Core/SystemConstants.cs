@@ -28,6 +28,7 @@ public class SystemConstants
     public const string ProfileNotConfigured = "ProfileNotConfigured";
     public const string UpdatingDescription = "UpdatingDescription";
     public const string InvalidAuthData = "InvalidAuthData";
+    public const string AuthServiceUnavailable = "AuthServiceUnavailable";
     public const string InvalidSession = "InvalidSession";
     public const string Warning = "Warning";
     public const string VpnUse = "VpnUse";

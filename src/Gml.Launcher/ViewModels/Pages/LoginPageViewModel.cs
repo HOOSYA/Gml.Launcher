@@ -2,6 +2,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
+using System.Net.Http;
 using System.Reactive.Concurrency;
 using System.Threading;
 using System.Threading.Tasks;
@@ -15,6 +16,7 @@ using Gml.Launcher.Core;
 using Gml.Launcher.Core.Exceptions;
 using Gml.Launcher.Core.Services;
 using Gml.Launcher.ViewModels.Base;
+using Newtonsoft.Json;
 using ReactiveUI;
 using ReactiveUI.Fody.Helpers;
 using Sentry;
@@ -113,6 +115,15 @@ public class LoginPageViewModel : PageViewModelBase
         }
     }
 
+    /// <summary>
+    ///     A proxy answers with an HTML page when the server or the site behind it is silent, the parser error of
+    ///     that page tells the player nothing.
+    /// </summary>
+    private string DescribeFailure(Exception exception) =>
+        exception is JsonException or HttpRequestException or TaskCanceledException
+            ? LocalizationService.GetString(SystemConstants.AuthServiceUnavailable)
+            : exception.Message;
+
     private async Task OnAuth(CancellationToken arg)
     {
         try
@@ -174,7 +185,7 @@ public class LoginPageViewModel : PageViewModelBase
                 mainView.Manager
                     .CreateMessage(true, "#D03E3E",
                         LocalizationService.GetString(SystemConstants.InvalidAuthData),
-                        exception.Message)
+                        DescribeFailure(exception))
                     .Dismiss()
                     .WithDelay(TimeSpan.FromSeconds(3))
                     .Queue();
@@ -240,7 +251,7 @@ public class LoginPageViewModel : PageViewModelBase
                 mainView.Manager
                     .CreateMessage(true, "#D03E3E",
                         LocalizationService.GetString(SystemConstants.InvalidAuthData),
-                        exception.Message)
+                        DescribeFailure(exception))
                     .Dismiss()
                     .WithDelay(TimeSpan.FromSeconds(3))
                     .Queue();

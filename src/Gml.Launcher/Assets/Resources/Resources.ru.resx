@@ -144,6 +144,9 @@
   <data name="InvalidAuthData" xml:space="preserve">
     <value>Ошибка авторизации</value>
   </data>
+  <data name="AuthServiceUnavailable" xml:space="preserve">
+    <value>Сервис входа не отвечает. Попробуйте позже.</value>
+  </data>
   <data name="LostConnection" xml:space="preserve">
     <value>Потеряно соединение с сервером</value>
   </data>

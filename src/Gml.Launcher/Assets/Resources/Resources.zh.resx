@@ -144,6 +144,9 @@
   <data name="InvalidAuthData" xml:space="preserve">
     <value>授权错误</value>
   </data>
+  <data name="AuthServiceUnavailable" xml:space="preserve">
+    <value>登录服务无响应，请稍后再试。</value>
+  </data>
   <data name="LostConnection" xml:space="preserve">
     <value>与服务器失去连接</value>
   </data>

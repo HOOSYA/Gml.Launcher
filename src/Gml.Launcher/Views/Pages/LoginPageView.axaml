@@ -17,8 +17,8 @@
 
         <!-- Background -->
         <!-- <components:BackgroundComponent /> -->
-        <components:BackgroundComponent Classes="Image" Source="/Assets/Images/bg-hero.jpg" />
-        <Rectangle Fill="#990D0F12" />
+        <components:BackgroundComponent Classes="Image" Source="/Assets/Images/bg-site.jpg" />
+        <components:BackgroundComponent />
         <components:StackFrameBorder VerticalAlignment="Center"
                                      HorizontalAlignment="Center"
                                      Width="380"

@@ -7,53 +7,66 @@
         </Border>
     </Design.PreviewWith>
 
-    <!-- The same card as OnlineComponent, with the profile in place of the online counter -->
+    <!-- The player: name and balance of the site, a large avatar on the outer edge -->
     <Style Selector="controls|ProfileCardComponent">
         <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
-        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="CornerRadius" Value="20" />
 
         <Setter Property="Template">
             <ControlTemplate>
                 <Button Command="{TemplateBinding Command}"
                         Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
                         BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
                         BorderThickness="1"
-                        CornerRadius="{TemplateBinding CornerRadius}"
-                        Padding="10, 8, 15, 8"
+                        Padding="18, 0, 5, 0"
                         VerticalAlignment="Stretch"
+                        VerticalContentAlignment="Center"
                         Cursor="Hand">
-                    <Grid ColumnDefinitions="Auto, 10, Auto">
+                    <Grid ColumnDefinitions="Auto, 14, Auto">
+
+                        <StackPanel VerticalAlignment="Center"
+                                    HorizontalAlignment="Right"
+                                    MinWidth="90"
+                                    Spacing="1">
+                            <TextBlock Text="{TemplateBinding UserName}"
+                                       HorizontalAlignment="Right"
+                                       Foreground="{DynamicResource HeadlineColor}"
+                                       FontSize="16"
+                                       FontWeight="Bold"
+                                       MaxWidth="180"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{TemplateBinding Balance}"
+                                       IsVisible="{Binding Balance, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                       HorizontalAlignment="Right"
+                                       Foreground="{DynamicResource PrimaryColor}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold" />
+                            <!-- Without data of the site -->
+                            <TextBlock Text="Профиль"
+                                       IsVisible="{Binding Balance, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNullOrEmpty}}"
+                                       HorizontalAlignment="Right"
+                                       Foreground="{DynamicResource MutedColor}"
+                                       FontSize="13" />
+                        </StackPanel>
 
                         <!-- Avatar from the site, the profile icon until it is loaded -->
-                        <Border Width="42"
-                                Height="42"
-                                CornerRadius="12"
+                        <Border Grid.Column="2"
+                                Width="50"
+                                Height="50"
+                                CornerRadius="16"
                                 ClipToBounds="True"
                                 VerticalAlignment="Center"
                                 Background="{DynamicResource TintColor}">
                             <Panel>
                                 <Svg Path="/Assets/Images/profile.svg"
-                                     Width="18"
+                                     Width="22"
                                      IsVisible="{Binding Avatar, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNull}}" />
                                 <Image Source="{TemplateBinding Avatar}"
                                        Stretch="UniformToFill"
                                        RenderOptions.BitmapInterpolationMode="None" />
                             </Panel>
                         </Border>
-
-                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                            <TextBlock Text="{TemplateBinding UserName}"
-                                       Foreground="{DynamicResource ContentColor}"
-                                       FontSize="14"
-                                       FontWeight="Medium"
-                                       MaxWidth="180"
-                                       TextTrimming="CharacterEllipsis" />
-                            <TextBlock Text="{TemplateBinding Balance}"
-                                       IsVisible="{Binding Balance, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
-                                       Foreground="{DynamicResource HeadlineColor}"
-                                       FontSize="20"
-                                       FontWeight="Bold" />
-                        </StackPanel>
 
                     </Grid>
                 </Button>

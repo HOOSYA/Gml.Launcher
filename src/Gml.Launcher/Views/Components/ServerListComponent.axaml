@@ -12,11 +12,11 @@
     <Border Background="{StaticResource SecondaryColor}"
             HorizontalAlignment="Center"
             ClipToBounds="True"
-            MaxHeight="350"
+            MaxHeight="400"
             Padding="5"
             BorderBrush="{StaticResource FrameBackgroundBorderColor}"
             BorderThickness="1"
-            CornerRadius="18">
+            CornerRadius="21">
 
         <Grid>
             <components:LoadingControl
@@ -33,10 +33,10 @@
 
                 <ListBox.Styles>
                     <Style Selector="ListBoxItem">
-                        <Setter Property="Width" Value="40" />
-                        <Setter Property="Height" Value="40" />
+                        <Setter Property="Width" Value="56" />
+                        <Setter Property="Height" Value="56" />
                         <Setter Property="Padding" Value="0" />
-                        <Setter Property="CornerRadius" Value="13" />
+                        <Setter Property="CornerRadius" Value="16" />
                         <Setter Property="Cursor" Value="Hand" />
                     </Style>
                     <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
@@ -52,7 +52,8 @@
                 <ListBox.ItemTemplate>
                     <DataTemplate DataType="profile:ProfileReadDto">
                         <Image Source="{Binding IconBase64, Converter={converters:Base64ToBitmapConverter}}"
-                               Width="24" />
+                               Width="42"
+                               Height="42" />
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>

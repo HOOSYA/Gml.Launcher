@@ -105,12 +105,6 @@
                         </Button.Flyout>
                     </Button>
 
-                    <components:ProfileCardComponent UserName="{Binding User.Name}"
-                                                     Balance="{Binding SiteBalance}"
-                                                     Avatar="{Binding SiteAvatar}"
-                                                     Command="{Binding GoProfileCommand}"
-                                                     VerticalAlignment="Stretch" />
-
                     <!-- Changes of the server -->
                     <Button Classes="Card Tile" Content="Что нового" IsVisible="{Binding HasSiteUpdates}">
                         <Button.Flyout>
@@ -145,6 +139,17 @@
                             ToolTip.Tip="{Binding PunishmentText}" />
 
                 </StackPanel>
+
+                <!-- The player, in the top right corner like on the site -->
+                <components:ProfileCardComponent Grid.Row="0"
+                                                 Grid.Column="0"
+                                                 Grid.ColumnSpan="3"
+                                                 UserName="{Binding User.Name}"
+                                                 Balance="{Binding SiteBalance}"
+                                                 Avatar="{Binding SiteAvatar}"
+                                                 Command="{Binding GoProfileCommand}"
+                                                 HorizontalAlignment="Right"
+                                                 VerticalAlignment="Stretch" />
 
                 <components:ProgressBar Grid.Row="4"
                                         Grid.Column="0"

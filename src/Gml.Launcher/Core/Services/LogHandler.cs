@@ -6,10 +6,18 @@ using System.Reactive.Linq;
 using System.Reactive.Subjects;
 using System.Text.RegularExpressions;
 using Gml.Launcher.Core.Exceptions;
+using Gml.Launcher.Core.Services;
 using Sentry;
 
 public class LogHandler
 {
+    private const int TailLines = 200;
+    private const int TailLength = 30_000;
+    // The game may print its launch arguments, a session token must not leave the computer in a report.
+    private static readonly Regex Credential =
+        new(@"(?i)(access_?token|password)([""']?\s*[,=:]?\s*[""']?)([A-Za-z0-9_\-\.]{6,})", RegexOptions.Compiled);
+    private readonly Queue<string> _tail = new();
+    private readonly ReportThrottle _throttle = new();
     private readonly Subject<string> _errorDataSubject = new();
     private readonly Queue<string> _recentLogs = new();
     private readonly List<string> _logBuffer = new();
@@ -36,6 +44,12 @@ public class LogHandler
         if (LogLevels.Any(level => logLine.Contains(level, StringComparison.OrdinalIgnoreCase)))
         {
             FlushLogBuffer();
+        }
+
+        lock (_tail)
+        {
+            _tail.Enqueue(logLine);
+            while (_tail.Count > TailLines) _tail.Dequeue();
         }
 
         _recentLogs.Enqueue(logLine);
@@ -70,12 +84,12 @@ public class LogHandler
                     : ExtractException(data);
 
                 ShowError(ResourceKeysDictionary.GameProfileError, data);
-                SentrySdk.CaptureException(exception);
+                Report(data, exception);
             }
             else if (data.Contains("Exception", StringComparison.OrdinalIgnoreCase))
             {
                 ShowError(ResourceKeysDictionary.GameProfileError, data);
-                SentrySdk.CaptureException(new MinecraftException(data));
+                Report(data, new MinecraftException(Redact(data)));
             }
         }
         catch (Exception exception)
@@ -83,6 +97,23 @@ public class LogHandler
             SentrySdk.CaptureException(exception);
         }
     }
+
+    /// <summary>Sends a problem of the game once, together with the log which led to it.</summary>
+    private void Report(string data, Exception exception)
+    {
+        if (!_throttle.Allow(data)) return;
+
+        string tail;
+
+        lock (_tail)
+            tail = string.Join(Environment.NewLine, _tail);
+
+        if (tail.Length > TailLength) tail = tail[^TailLength..];
+
+        SentrySdk.CaptureException(exception, scope => scope.SetExtra("log.tail", Redact(tail)));
+    }
+
+    private static string Redact(string text) => Credential.Replace(text, "$1$2***");
 
     private bool IsErrorLog(string data)
     {
@@ -103,10 +134,10 @@ public class LogHandler
         if (match.Success)
         {
             var stackTrace = match.Groups[1].Value;
-            return new MinecraftException(stackTrace);
+            return new MinecraftException(Redact(stackTrace));
         }
 
-        return new MinecraftException(data);
+        return new MinecraftException(Redact(data));
     }
 
     private Exception ExtractJavaException(string data)
@@ -117,10 +148,10 @@ public class LogHandler
         if (match.Success)
         {
             var exceptionMessage = match.Groups[3].Value;
-            return new MinecraftException(exceptionMessage);
+            return new MinecraftException(Redact(exceptionMessage));
         }
 
-        return new MinecraftException(data);
+        return new MinecraftException(Redact(data));
     }
 
     private void ShowError(string key, string message)

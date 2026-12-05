@@ -27,19 +27,17 @@
 
     <Grid ColumnDefinitions="Auto, *">
 
-        <!-- Art from the site; a background set for the server profile in the panel covers it -->
-        <components:BackgroundComponent Grid.Column="0"
-                                        Grid.ColumnSpan="2"
+        <!-- Art from the site; a background set for the server profile in the panel covers it.
+             Only right of the sidebar, so that the picture is centred in the visible part -->
+        <components:BackgroundComponent Grid.Column="1"
                                         Classes="Image"
                                         Source="/Assets/Images/bg-hero.jpg" />
 
         <!-- Background -->
-        <components:BackgroundComponent Grid.Column="0"
-                                        Grid.ColumnSpan="2"
+        <components:BackgroundComponent Grid.Column="1"
                                         converters:AsyncStreamToImageLoader.Source="{Binding ListViewModel.SelectedProfile.Background}" />
 
-        <Rectangle Grid.Column="0"
-                   Grid.ColumnSpan="2"
+        <Rectangle Grid.Column="1"
                    Fill="{DynamicResource HeroShade}" />
 
         <!-- Content -->
@@ -48,46 +46,16 @@
             <Grid ColumnDefinitions="Auto, 30, *"
                   RowDefinitions="60, 30, *, 30, Auto">
 
-                <StackPanel Grid.Row="0"
-                            Grid.Column="0"
-                            Grid.ColumnSpan="3"
-                            Orientation="Horizontal"
-                            Spacing="10">
-
-                    <!-- Online, with the list of servers on click -->
-                    <Button Classes="Card" Cursor="Hand">
-                        <components:OnlineComponent
-                            Online="{Binding ListViewModel.SelectedProfile.Servers,
-                            Converter={converters:SumServersOnlineConverter}}"
-                            VerticalAlignment="Center" />
-                        <Button.Flyout>
-                            <Flyout Placement="BottomEdgeAlignedLeft">
-                                <StackPanel Spacing="8" MinWidth="220">
-                                    <TextBlock Text="Серверы" FontWeight="Bold" />
-                                    <ItemsControl ItemsSource="{Binding ListViewModel.SelectedProfile.Servers}">
-                                        <ItemsControl.ItemTemplate>
-                                            <DataTemplate x:DataType="servers:ServerReadDto">
-                                                <Grid ColumnDefinitions="Auto, 8, *, 16, Auto" Margin="0, 3">
-                                                    <Panel Width="8" Height="8" VerticalAlignment="Center">
-                                                        <Ellipse Fill="#6b7280" />
-                                                        <Ellipse Fill="#22c55e" IsVisible="{Binding IsOnline}" />
-                                                    </Panel>
-                                                    <TextBlock Grid.Column="2" Text="{Binding Name}" />
-                                                    <TextBlock Grid.Column="4">
-                                                        <Run Text="{Binding Online, TargetNullValue=0}" />
-                                                        <Run Text="/" />
-                                                        <Run Text="{Binding MaxOnline, TargetNullValue=0}" />
-                                                    </TextBlock>
-                                                </Grid>
-                                            </DataTemplate>
-                                        </ItemsControl.ItemTemplate>
-                                    </ItemsControl>
-                                </StackPanel>
-                            </Flyout>
-                        </Button.Flyout>
-                    </Button>
-
-                </StackPanel>
+                <!-- The player -->
+                <components:ProfileCardComponent Grid.Row="0"
+                                                 Grid.Column="0"
+                                                 Grid.ColumnSpan="3"
+                                                 UserName="{Binding User.Name}"
+                                                 Balance="{Binding SiteBalance}"
+                                                 Avatar="{Binding SiteAvatar}"
+                                                 Command="{Binding GoProfileCommand}"
+                                                 HorizontalAlignment="Left"
+                                                 VerticalAlignment="Center" />
 
                 <!-- News -->
                 <!-- <Grid RowDefinitions="Auto, 0, *" VerticalAlignment="Stretch" Grid.Row="2" Grid.Column="2"> -->
@@ -135,12 +103,38 @@
                       Grid.ColumnSpan="3"
                       ColumnDefinitions="Auto, *, Auto">
 
-                    <components:ProfileCardComponent Grid.Column="0"
-                                                     UserName="{Binding User.Name}"
-                                                     Balance="{Binding SiteBalance}"
-                                                     Avatar="{Binding SiteAvatar}"
-                                                     Command="{Binding GoProfileCommand}"
-                                                     VerticalAlignment="Bottom" />
+                    <!-- Online, with the list of servers on click -->
+                    <Button Grid.Column="0" Classes="Card" Cursor="Hand" VerticalAlignment="Bottom">
+                        <components:OnlineComponent
+                            Online="{Binding ListViewModel.SelectedProfile.Servers,
+                            Converter={converters:SumServersOnlineConverter}}"
+                            VerticalAlignment="Center" />
+                        <Button.Flyout>
+                            <Flyout Placement="TopEdgeAlignedLeft">
+                                <StackPanel Spacing="8" MinWidth="220">
+                                    <TextBlock Text="Серверы" FontWeight="Bold" />
+                                    <ItemsControl ItemsSource="{Binding ListViewModel.SelectedProfile.Servers}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="servers:ServerReadDto">
+                                                <Grid ColumnDefinitions="Auto, 8, *, 16, Auto" Margin="0, 3">
+                                                    <Panel Width="8" Height="8" VerticalAlignment="Center">
+                                                        <Ellipse Fill="#6b7280" />
+                                                        <Ellipse Fill="#22c55e" IsVisible="{Binding IsOnline}" />
+                                                    </Panel>
+                                                    <TextBlock Grid.Column="2" Text="{Binding Name}" />
+                                                    <TextBlock Grid.Column="4">
+                                                        <Run Text="{Binding Online, TargetNullValue=0}" />
+                                                        <Run Text="/" />
+                                                        <Run Text="{Binding MaxOnline, TargetNullValue=0}" />
+                                                    </TextBlock>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
 
                     <!-- <components:GmlButton Grid.Column="0" -->
                     <!--                       IconPath="/Assets/Images/document.svg" -->
@@ -182,7 +176,7 @@
 
                 </Grid>
 
-                <!-- The footer: the player on the left, links on the right, download progress between them -->
+                <!-- The footer: online counter on the left, links on the right, download progress between them -->
                 <components:ProgressBar Grid.Row="4"
                                         Grid.Column="0"
                                         Grid.ColumnSpan="3"

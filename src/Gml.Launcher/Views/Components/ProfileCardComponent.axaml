@@ -19,15 +19,15 @@
                         CornerRadius="{TemplateBinding CornerRadius}"
                         BorderBrush="{DynamicResource FrameBackgroundBorderColor}"
                         BorderThickness="1"
-                        Height="50"
-                        Padding="6, 0, 16, 0"
+                        Height="58"
+                        Padding="7, 0, 16, 0"
                         VerticalContentAlignment="Center"
                         Cursor="Hand">
                     <Grid ColumnDefinitions="Auto, 11, Auto, 18, Auto">
 
                         <!-- Avatar from the site, the profile icon until it is loaded -->
-                        <Border Width="38"
-                                Height="38"
+                        <Border Width="44"
+                                Height="44"
                                 CornerRadius="10"
                                 ClipToBounds="True"
                                 VerticalAlignment="Center"
@@ -45,14 +45,14 @@
                         <StackPanel Grid.Column="2" VerticalAlignment="Center" MinWidth="80">
                             <TextBlock Text="{TemplateBinding UserName}"
                                        Foreground="{DynamicResource HeadlineColor}"
-                                       FontSize="14"
+                                       FontSize="15"
                                        FontWeight="Bold"
                                        MaxWidth="170"
                                        TextTrimming="CharacterEllipsis" />
                             <TextBlock Text="{TemplateBinding Balance}"
                                        IsVisible="{Binding Balance, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                        Foreground="{DynamicResource MutedColor}"
-                                       FontSize="12"
+                                       FontSize="13"
                                        FontWeight="SemiBold" />
                         </StackPanel>
 

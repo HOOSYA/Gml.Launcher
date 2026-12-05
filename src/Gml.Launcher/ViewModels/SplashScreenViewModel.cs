@@ -212,6 +212,8 @@ public class SplashScreenViewModel : WindowViewModelBase
                     SentrySdk.Init(options =>
                     {
                         options.Dsn = sentryUrl;
+                        options.Release = DiagnosticContext.Release;
+                        options.SetBeforeSend(DiagnosticContext.Attach);
 #if DEBUG
                     options.Debug = true;
 #endif

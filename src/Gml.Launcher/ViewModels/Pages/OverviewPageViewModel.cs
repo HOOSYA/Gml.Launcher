@@ -72,6 +72,7 @@ public class OverviewPageViewModel : PageViewModelBase
         _mainViewModel = screen as MainWindowViewModel ?? throw new Exception("Not valid screen");
         User = user;
         _onClosed = onClosed;
+        DiagnosticContext.Set("player", user.Name);
 
         _logHandler = logHandler
                       ?? Locator.Current.GetService<LogHandler>()
@@ -468,6 +469,12 @@ public class OverviewPageViewModel : PageViewModelBase
 
         var settings = await _storageService.GetAsync<SettingsInfo>(StorageConstants.Settings) ?? SettingsInfo.Default;
 
+        DiagnosticContext.Set("profile", ListViewModel.SelectedProfile?.Name);
+        DiagnosticContext.Set("game.version", ListViewModel.SelectedProfile?.GameVersion);
+        DiagnosticContext.Set("ram.auto", settings.IsDynamicRam);
+        DiagnosticContext.Set("ram.setting_mb", settings.RamValue);
+        DiagnosticContext.Set("ram.requested_mb", CalculateRecommendedRam(settings));
+
         var localProfile = new ProfileCreateInfoDto
         {
             ProfileName = ListViewModel.SelectedProfile!.Name,
@@ -503,7 +510,8 @@ public class OverviewPageViewModel : PageViewModelBase
 
         var minValue = Math.Min(recommendedRam, maxRam);
 
-        return minValue == 0 && ListViewModel.SelectedProfile?.RecommendedRam == 0 ? 1024 : minValue;
+        // The game does not start with less than 512 MB: an empty or broken setting gets the default.
+        return minValue < 512 ? 1024 : minValue;
     }
 
     private static string FormatBytes(long bytes)

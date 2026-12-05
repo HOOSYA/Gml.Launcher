@@ -1,0 +1,61 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Gml.Launcher.Views.Components">
+    <Design.PreviewWith>
+        <Border Padding="20" Background="{StaticResource BackgroundColor}">
+            <controls:ProfileCardComponent UserName="Player" Balance="100 монет" />
+        </Border>
+    </Design.PreviewWith>
+
+    <!-- The same card as OnlineComponent, with the profile in place of the online counter -->
+    <Style Selector="controls|ProfileCardComponent">
+        <Setter Property="Background" Value="{DynamicResource FrameBackgroundColor}" />
+        <Setter Property="CornerRadius" Value="12" />
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Button Command="{TemplateBinding Command}"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="10, 8, 15, 8"
+                        VerticalAlignment="Stretch"
+                        Cursor="Hand">
+                    <Grid ColumnDefinitions="Auto, 10, Auto">
+
+                        <!-- Avatar from the site, the profile icon until it is loaded -->
+                        <Border Width="42"
+                                Height="42"
+                                CornerRadius="12"
+                                ClipToBounds="True"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource PrimaryColor}">
+                            <Panel>
+                                <Svg Path="/Assets/Images/profile.svg"
+                                     Width="18"
+                                     IsVisible="{Binding Avatar, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNull}}" />
+                                <Image Source="{TemplateBinding Avatar}"
+                                       Stretch="UniformToFill"
+                                       RenderOptions.BitmapInterpolationMode="None" />
+                            </Panel>
+                        </Border>
+
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="{TemplateBinding UserName}"
+                                       Foreground="{DynamicResource ContentColor}"
+                                       FontSize="14"
+                                       FontWeight="Medium"
+                                       MaxWidth="180"
+                                       TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{TemplateBinding Balance}"
+                                       IsVisible="{Binding Balance, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                       Foreground="{DynamicResource HeadlineColor}"
+                                       FontSize="20"
+                                       FontWeight="Bold" />
+                        </StackPanel>
+
+                    </Grid>
+                </Button>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+</Styles>

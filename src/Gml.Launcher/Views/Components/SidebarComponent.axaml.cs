@@ -11,10 +11,6 @@ public class SidebarComponent : TemplatedControl
         AvaloniaProperty.Register<SidebarComponent, bool>(
             nameof(IsBackendInactive), false);
 
-    public static readonly StyledProperty<ICommand> ProfileCommandProperty =
-        AvaloniaProperty.Register<SidebarComponent, ICommand>(
-            nameof(ProfileCommand));
-
     public static readonly StyledProperty<ICommand> LogoutCommandProperty =
         AvaloniaProperty.Register<SidebarComponent, ICommand>(
             nameof(LogoutCommand));
@@ -48,11 +44,5 @@ public class SidebarComponent : TemplatedControl
     {
         get => GetValue(LogoutCommandProperty);
         set => SetValue(LogoutCommandProperty, value);
-    }
-
-    public ICommand ProfileCommand
-    {
-        get => GetValue(ProfileCommandProperty);
-        set => SetValue(ProfileCommandProperty, value);
     }
 }

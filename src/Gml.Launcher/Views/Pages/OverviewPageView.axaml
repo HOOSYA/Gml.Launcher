@@ -33,12 +33,24 @@
             <Grid ColumnDefinitions="Auto, 30, *"
                   RowDefinitions="60, 30, *, 30, Auto">
 
-                <components:OnlineComponent
-                    Grid.Row="0"
-                    Grid.Column="0"
-                    Online="{Binding ListViewModel.SelectedProfile.Servers,
-                    Converter={converters:SumServersOnlineConverter}}"
-                    VerticalAlignment="Center" />
+                <StackPanel Grid.Row="0"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Orientation="Horizontal"
+                            Spacing="10">
+
+                    <components:OnlineComponent
+                        Online="{Binding ListViewModel.SelectedProfile.Servers,
+                        Converter={converters:SumServersOnlineConverter}}"
+                        VerticalAlignment="Center" />
+
+                    <components:ProfileCardComponent UserName="{Binding User.Name}"
+                                                     Balance="{Binding SiteBalance}"
+                                                     Avatar="{Binding SiteAvatar}"
+                                                     Command="{Binding GoProfileCommand}"
+                                                     VerticalAlignment="Stretch" />
+
+                </StackPanel>
 
                 <components:ProgressBar Grid.Row="4"
                                         Grid.Column="0"
@@ -144,8 +156,7 @@
                                      ListViewModel="{Binding ListViewModel}"
                                      LogoutCommand="{Binding LogoutCommand}"
                                      HomeCommand="{Binding HomeCommand}"
-                                     IsBackendInactive="{Binding BackendIsActive}"
-                                     ProfileCommand="{Binding GoProfileCommand}" />
+                                     IsBackendInactive="{Binding BackendIsActive}" />
 
     </Grid>
 

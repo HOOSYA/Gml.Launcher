@@ -105,6 +105,7 @@ public static class ServiceLocator
 #endif
 
         Locator.CurrentMutable.RegisterConstant(manager, typeof(IGmlClientManager));
+        Locator.CurrentMutable.RegisterConstant(new SiteProfileService(gateWay), typeof(SiteProfileService));
 
         return manager;
     }

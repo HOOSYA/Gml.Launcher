@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using GamerVII.Notification.Avalonia;
 using Gml.Client;
@@ -236,6 +237,33 @@ public class OverviewPageViewModel : PageViewModelBase
     [Reactive] public bool IsProcessing { get; set; }
 
     [Reactive] public ObservableCollection<NewsReadDto> News { get; set; } = [];
+
+    [Reactive] public string? SiteBalance { get; set; }
+    [Reactive] public Bitmap? SiteAvatar { get; set; }
+
+    private bool _siteProfileLoading;
+
+    public async void RefreshSiteProfile()
+    {
+        if (_siteProfileLoading || Locator.Current.GetService<SiteProfileService>() is not { } site)
+            return;
+
+        _siteProfileLoading = true;
+
+        try
+        {
+            // on failure the last known values stay on screen
+            if (await site.GetProfile(User.AccessToken) is not { } profile)
+                return;
+
+            SiteBalance = profile.Balance;
+            SiteAvatar = await site.GetAvatar(profile.AvatarUrl) ?? SiteAvatar;
+        }
+        finally
+        {
+            _siteProfileLoading = false;
+        }
+    }
 
     private async void LoadProfilesAsync(bool eventInfo)
     {

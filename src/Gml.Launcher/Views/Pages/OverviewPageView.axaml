@@ -89,29 +89,6 @@
 
                 </StackPanel>
 
-                <!-- The player, at the top right. The right margin leaves the window buttons free -->
-                <components:ProfileCardComponent Grid.Row="0"
-                                                 Grid.Column="0"
-                                                 Grid.ColumnSpan="3"
-                                                 UserName="{Binding User.Name}"
-                                                 Balance="{Binding SiteBalance}"
-                                                 Avatar="{Binding SiteAvatar}"
-                                                 Command="{Binding GoProfileCommand}"
-                                                 HorizontalAlignment="Right"
-                                                 VerticalAlignment="Center"
-                                                 Margin="0, 0, 125, 0" />
-
-                <components:ProgressBar Grid.Row="4"
-                                        Grid.Column="0"
-                                        Grid.ColumnSpan="1"
-                                        IsVisible="{Binding IsProcessing}"
-                                        Headline="{Binding Headline}"
-                                        Description="{Binding Description}"
-                                        Percentage="{Binding LoadingPercentage}"
-                                        Speed="{Binding LoadingSpeed}"
-                                        CanCancel="{Binding CanCancel}"
-                                        CancelCommand="{Binding CancelCommand}" />
-
                 <!-- News -->
                 <!-- <Grid RowDefinitions="Auto, 0, *" VerticalAlignment="Stretch" Grid.Row="2" Grid.Column="2"> -->
                 <!--     <TextBlock Classes="HeadlineText" Text="{x:Static lang:Resources.News}"/> -->
@@ -158,6 +135,13 @@
                       Grid.ColumnSpan="3"
                       ColumnDefinitions="Auto, *, Auto">
 
+                    <components:ProfileCardComponent Grid.Column="0"
+                                                     UserName="{Binding User.Name}"
+                                                     Balance="{Binding SiteBalance}"
+                                                     Avatar="{Binding SiteAvatar}"
+                                                     Command="{Binding GoProfileCommand}"
+                                                     VerticalAlignment="Bottom" />
+
                     <!-- <components:GmlButton Grid.Column="0" -->
                     <!--                       IconPath="/Assets/Images/document.svg" -->
                     <!--                       Command="{Binding OpenLinkCommand}" -->
@@ -197,6 +181,19 @@
                     </StackPanel>
 
                 </Grid>
+
+                <!-- The footer: the player on the left, links on the right, download progress between them -->
+                <components:ProgressBar Grid.Row="4"
+                                        Grid.Column="0"
+                                        Grid.ColumnSpan="3"
+                                        HorizontalAlignment="Center"
+                                        IsVisible="{Binding IsProcessing}"
+                                        Headline="{Binding Headline}"
+                                        Description="{Binding Description}"
+                                        Percentage="{Binding LoadingPercentage}"
+                                        Speed="{Binding LoadingSpeed}"
+                                        CanCancel="{Binding CanCancel}"
+                                        CancelCommand="{Binding CancelCommand}" />
 
             </Grid>
 
